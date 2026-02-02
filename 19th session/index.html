@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylish Skew Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #c4b5d3, #f5f3f7);
+    }
+
+    .form {
+      width: 280px;
+      position: relative;
+      transform: skewY(-14deg);
+    }
+
+    .wrapper {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      position: relative;
+    }
+
+    .wrapper li {
+      position: relative;
+      margin-bottom: 20px;
+      transform: translateX(0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      z-index: var(--i);
+    }
+
+    .input, button {
+      width: 100%;
+      height: 45px;
+      border: none;
+      outline: none;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 8px;
+      transform: skewY(14deg);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+      transition: 0.3s ease;
+    }
+
+    .input {
+      background: white;
+      color: black;
+    }
+
+    .input::placeholder {
+      color: #555;
+      transition: 0.3s;
+    }
+
+    .input:focus {
+      border: 2px solid #b84eff;
+      box-shadow: 0 0 15px rgba(184, 78, 255, 0.8);
+      background: #fafafa;
+    }
+
+    .input:focus::placeholder {
+      color: transparent;
+    }
+
+    button {
+      background: linear-gradient(90deg, #dcb3e4, #716980);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #b84eff, #a75aff);
+      box-shadow: 0 0 20px rgba(167, 90, 255, 0.8);
+      transform: skewY(14deg) translateX(-10px);
+    }
+
+    .wrapper li:hover {
+      transform: translateX(-10px);
+    }
+
+    /* Stylish 3D side pseudo effect */
+    .wrapper li::before,
+    .wrapper li::after,
+    button::before,
+    button::after {
+      content: "";
+      position: absolute;
+      background: rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .wrapper li::before,
+    button::before {
+      top: 0;
+      left: -30px;
+      width: 30px;
+      height: 100%;
+      transform: skewY(45deg);
+    }
+
+    .wrapper li::after,
+    button::after {
+      top: -30px;
+      left: 0;
+      width: 100%;
+      height: 30px;
+      transform: skewX(45deg);
+    }
+
+    button:active {
+      transform: skewY(14deg) translateX(0);
+      box-shadow: none;
+    }
+
+    /* Subtle floating animation */
+    .form {
+      animation: float 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      0% { transform: skewY(-14deg) translateY(0px); }
+      100% { transform: skewY(-14deg) translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <form class="form">
+    <ul class="wrapper">
+      <li style="--i:3;">
+        <input class="input" type="text" placeholder="Your Name" required>
+      </li>
+      <li style="--i:2;">
+        <input class="input" type="text" placeholder="Phone Number" required name="phone">
+      </li>
+      <li style="--i:1;">
+        <input class="input" type="email" placeholder="E-mail" required name="email">
+      </li>
+      <li>
+        <button type="submit">Submit</button>
+      </li>
+    </ul>
+  </form>
+</body>
+</html>

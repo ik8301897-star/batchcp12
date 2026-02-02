@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGMI Hub - Services</title>
+  <style>
+    /* ===== Reset ===== */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Poppins',sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden;}
+
+    /* ===== Navbar ===== */
+    header{
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(15,15,15,0.7);
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 10%;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      animation:slideDown 1s ease;
+    }
+    .logo{
+      font-size:28px;font-weight:700;color:#f9a825;text-transform:uppercase;
+      text-shadow:0 0 15px rgba(249,168,37,0.7);
+      animation:glow 2s infinite alternate;
+    }
+    nav ul{list-style:none;display:flex;gap:30px;}
+    nav ul li a{
+      color:#fff;text-decoration:none;position:relative;font-weight:500;
+      transition:color 0.3s ease;
+    }
+    nav ul li a::after{
+      content:'';position:absolute;left:0;bottom:-5px;width:0;height:3px;
+      background:#f9a825;box-shadow:0 0 10px #f9a825,0 0 20px #f9a825;
+      transition:width 0.3s ease;
+    }
+    nav ul li a:hover{color:#f9a825;text-shadow:0 0 8px #f9a825;}
+    nav ul li a:hover::after{width:100%;}
+    nav ul li a.active{color:#f9a825;}
+
+    .menu-toggle{display:none;flex-direction:column;cursor:pointer;}
+    .menu-toggle span{
+      background:#fff;height:3px;width:25px;margin:4px 0;border-radius:2px;
+    }
+    @media(max-width:768px){
+      nav ul{
+        position:absolute;top:70px;right:-100%;
+        flex-direction:column;background:#111;width:220px;
+        padding:20px;text-align:left;transition:0.3s;
+      }
+      nav ul li{margin:10px 0;}
+      nav ul.show{right:0;}
+      .menu-toggle{display:flex;}
+    }
+
+    /* ===== Hero ===== */
+    .hero{
+      height:60vh;display:flex;justify-content:center;align-items:center;
+      background:url(https://cdn.wallpapersafari.com/24/59/g9aDb8.jpg) no-repeat center/cover;
+      position:relative;text-align:center;overflow:hidden;
+    }
+    .hero::after{
+      content:'';position:absolute;inset:0;background:rgba(0,0,0,0.6);
+    }
+    .hero-content{
+      position:relative;z-index:1;max-width:800px;
+      animation:fadeUp 1.5s ease;
+    }
+    .hero h1{
+      font-size:50px;color:#f9a825;text-shadow:0 0 20px #000;
+      animation:zoomIn 2s ease;
+    }
+    .hero p{
+      margin-top:15px;font-size:20px;color:#ddd;
+      animation:fadeIn 3s ease;
+    }
+
+    /* ===== Services ===== */
+    section{padding:70px 10%;text-align:center;}
+    section h2{
+      font-size:36px;margin-bottom:20px;color:#ca8311;position:relative;
+      animation:fadeUp 1.2s ease;
+    }
+    section h2::after{
+      content:'';display:block;width:80px;height:3px;margin:10px auto;
+      background:#f9a825;box-shadow:0 0 8px #f9a825;
+    }
+
+    .services-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;margin-top:50px;
+    }
+
+    /* ===== Animated Service Cards ===== */
+    .service-card{
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #0f0f0f);
+      background-size:300% 300%;
+      padding:30px;border-radius:15px;
+      box-shadow:0 5px 15px rgba(249,168,37,0.2);
+      transition:0.5s;transform:translateY(40px);opacity:0;
+      position:relative;overflow:hidden;
+      animation:gradientMove 8s ease infinite;
+    }
+    .service-card.show{transform:translateY(0);opacity:1;}
+    .service-card::before{
+      content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(120deg,transparent,#f9a825,transparent);
+      transition:0.5s;
+    }
+    .service-card:hover::before{left:100%;}
+    .service-card:hover{
+      transform:translateY(-10px) scale(1.05);
+      box-shadow:0 10px 25px rgba(249,168,37,0.7);
+    }
+    .service-card i{
+      font-size:40px;color:#f9a825;margin-bottom:15px;
+      animation:glow 2s infinite alternate;
+    }
+    .service-card h3{
+      font-size:22px;margin-bottom:15px;color:#f9a825;
+      transition:0.3s;
+    }
+    .service-card:hover h3{
+      text-shadow:0 0 10px #f9a825,0 0 20px #fff;
+    }
+    .service-card p{
+      font-size:15px;color:#ccc;line-height:1.6;
+      transition:0.3s;
+    }
+    .service-card:hover p{
+      color:#fff;
+    }
+
+    /* ===== Footer ===== */
+    footer{
+      background:#111;padding:25px;text-align:center;color:#aaa;
+      border-top:1px solid #333;margin-top:60px;
+      transition:0.3s;
+    }
+    footer:hover{color:#fff;text-shadow:0 0 10px #f9a825;}
+
+    /* ===== Animations ===== */
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(40px);}100%{opacity:1;transform:translateY(0);}}
+    @keyframes fadeIn{0%{opacity:0;}100%{opacity:1;}}
+    @keyframes zoomIn{0%{transform:scale(0.6);opacity:0;}100%{transform:scale(1);opacity:1;}}
+    @keyframes slideDown{0%{transform:translateY(-100%);}100%{transform:translateY(0);}}
+    @keyframes glow{from{text-shadow:0 0 10px #f9a825;}to{text-shadow:0 0 25px #f9a825,0 0 50px #f9a825;}}
+    @keyframes gradientMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+  </style>
+  <!-- FontAwesome for Icons -->
+  <script src="https://kit.fontawesome.com/yourkit.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">BGMI Hub</div>
+    <nav>
+      <ul id="menuList">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./service.html" class="active">Services</a></li>
+       
+        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="./login.html">Login</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Our Services</h1>
+      <p>What We Offer to the BGMI Community</p>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section>
+    <h2>Explore Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card fade-element">
+        <i class="fas fa-bullhorn"></i>
+        <h3>Latest BGMI News</h3>
+        <p>Stay updated with all the latest BGMI announcements, patch updates, and exciting news directly from the esports world.</p>
+      </div>
+      <div class="service-card fade-element">
+        <i class="fas fa-trophy"></i>
+        <h3>Esports Coverage</h3>
+        <p>We cover all major BGMI esports tournaments with live updates, highlights, and professional analysis.</p>
+      </div>
+      <div class="service-card fade-element">
+        <i class="fas fa-users"></i>
+        <h3>Community Events</h3>
+        <p>Join thrilling BGMI community events, scrims, and custom room matches to showcase your gaming skills.</p>
+      </div>
+      <div class="service-card fade-element">
+        <i class="fas fa-video"></i>
+        <h3>Streaming Support</h3>
+        <p>Helping streamers grow with BGMI-specific tips, overlays, and promotion opportunities.</p>
+      </div>
+      <div class="service-card fade-element">
+        <i class="fas fa-chalkboard-teacher"></i>
+        <h3>Training Guides</h3>
+        <p>Step-by-step tutorials, pro strategies, and tips to help you master BGMI like a professional.</p>
+      </div>
+      <div class="service-card fade-element">
+        <i class="fas fa-gift"></i>
+        <h3>Giveaways & Rewards</h3>
+        <p>Exciting giveaways, UC rewards, and in-game goodies for our loyal BGMI community members.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MY BGMI HUB | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById("menuList").classList.toggle("show");
+    }
+
+    // Scroll animations
+    const fadeElements=document.querySelectorAll(".fade-element");
+    window.addEventListener("scroll",()=>{
+      fadeElements.forEach(el=>{
+        const pos=el.getBoundingClientRect().top;
+        if(pos<window.innerHeight-100){
+          el.classList.add("show");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

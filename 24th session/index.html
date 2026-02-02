@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DPS - Home</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Poppins",sans-serif;
+    }
+
+    body{
+      background:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+      color:#333;
+      position:relative;
+      min-height:100vh;
+    }
+
+    /* Dark overlay for better readability */
+    body::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.5);
+      z-index:-1;
+    }
+
+    header{
+      background:rgba(0,59,142,0.95);
+      color:white;
+      text-align:center;
+      padding:15px 20px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .logo-container{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo-container img{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:white;
+      padding:3px;
+      transition:transform 0.3s ease;
+    }
+
+    .logo-container img:hover{
+      transform:rotate(10deg) scale(1.1);
+    }
+
+    nav{
+      margin-top:8px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 14px;
+      font-weight:500;
+      position:relative;
+      transition:0.3s;
+    }
+
+    nav a:hover::after,nav a.active::after{
+      content:"";
+      position:absolute;
+      bottom:-4px;
+      left:0;
+      width:100%;
+      height:2px;
+      background:#ffd700;
+    }
+
+    section{
+      padding:100px 10%;
+      background:rgba(255,255,255,0.9);
+      margin:80px 10%;
+      border-radius:16px;
+      text-align:center;
+      box-shadow:0 4px 20px rgba(0,0,0,0.2);
+      animation:fadeUp 1s ease;
+    }
+
+    h2{
+      color:#004aad;
+      margin-bottom:20px;
+      font-size:2em;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    p{
+      color:#444;
+      line-height:1.7;
+      font-size:1.05em;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:25px;
+      background:#004aad;
+      color:white;
+      padding:12px 30px;
+      border-radius:30px;
+      text-decoration:none;
+      font-weight:600;
+      letter-spacing:0.5px;
+      transition:0.4s;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover{
+      background:#007bff;
+      transform:scale(1.05);
+      box-shadow:0 6px 14px rgba(0,0,0,0.3);
+    }
+
+    footer{
+      background:rgba(0,59,142,0.95);
+      color:white;
+      text-align:center;
+      padding:15px;
+      font-size:0.95em;
+      position:relative;
+    }
+
+    /* Simple animation */
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(40px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Delhi_Public_School_Logo.png" alt="DPS Logo">
+      <h1>Delhi Public School</h1>
+    </div>
+    <nav>
+      <a href="./index.html" class="active">Home</a>
+      <a href="./student.html">Students</a>
+      <a href="./teacher.html">Teachers</a>
+      <a href="./result.html">Results</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Welcome to Delhi Public School</h2>
+    <p>Empowering young minds with knowledge, discipline, and integrity.</p>
+    <p>Our mission is to nurture excellence, creativity, and leadership in every student to make them future-ready citizens.</p>
+    <a href="students.html" class="btn">Explore Students</a>
+  </section>
+
+  <footer>© 2025 Delhi Public School | Designed by DPS Web Team</footer>
+
+  <script>
+    const btn = document.querySelector('.btn');
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      alert('Redirecting to Students Page...');
+      setTimeout(()=>{
+        window.location.href = 'students.html';
+      }, 1000);
+    });
+
+    // Navbar animation on scroll
+    window.addEventListener('scroll',()=>{
+      const header = document.querySelector('header');
+      if(window.scrollY > 50){
+        header.style.background = 'rgba(0,59,142,1)';
+        header.style.transition = '0.4s';
+      } else {
+        header.style.background = 'rgba(0,59,142,0.95)';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Pro - Contact</title>
+<style>
+  /* ===== Reset ===== */
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#0b0f0e;color:#fff;overflow-x:hidden;}
+
+  /* ===== Navbar ===== */
+  header{
+    position:fixed;top:0;left:0;width:100%;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 50px;background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(12px);z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  header h1{font-size:28px;font-weight:700;color:#00e676;letter-spacing:1px;}
+  nav{display:flex;align-items:center;gap:30px;}
+  nav ul{display:flex;list-style:none;gap:25px;}
+  nav ul li a{
+    color:#fff;text-decoration:none;font-weight:500;font-size:16px;
+    position:relative;padding:6px 10px;transition:0.4s;
+  }
+  nav ul li a::after{
+    content:"";position:absolute;width:0;height:3px;
+    background:linear-gradient(90deg,#00e676,#00bcd4);
+    bottom:-5px;left:0;border-radius:4px;
+    transition:width 0.4s ease;box-shadow:0 0 8px rgba(0,230,118,0.7);
+  }
+  nav ul li a:hover{color:#00e676;text-shadow:0 0 10px #00e676;}
+  nav ul li a:hover::after{width:100%;}
+  nav ul li a.active{color:#00e676;font-weight:600;}
+  nav ul li a.active::after{width:100%;}
+
+  /* ===== Hamburger ===== */
+  .menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .menu-toggle span{width:25px;height:3px;background:#fff;border-radius:5px;transition:0.3s;}
+
+  /* ===== Hero Section ===== */
+  .hero{
+    height:50vh;
+    background:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7DFWAyR659T2AeW8EQlKlFcuIPs0BtWvDMg&s) center/cover no-repeat;
+    position:relative;display:flex;justify-content:center;align-items:center;text-align:center;
+  }
+  .hero::after{
+    content:"";position:absolute;top:0;left:0;width:100%;height:100%;background: rgba(0,0,0,0.65);
+  }
+  .hero-content{position:relative;z-index:1;max-width:800px;padding:20px;}
+  .hero-content h2{font-size:48px;color:#00e676;animation:fadeInDown 1s ease;}
+
+  /* ===== Contact Form Section ===== */
+  section{padding:80px 10%;text-align:center;}
+  section h2{font-size:34px;margin-bottom:40px;color:#00e676;}
+  .contact-container{
+    display:flex;justify-content:center;align-items:flex-start;gap:50px;flex-wrap:wrap;
+  }
+  .contact-info, .contact-form{
+    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+    border-radius:15px;padding:40px;flex:1;min-width:300px;transition:0.4s;
+  }
+  .contact-info h3, .contact-form h3{margin-bottom:20px;color:#fff;}
+  .contact-info p{margin-bottom:15px;color:#ccc;font-size:14px;}
+  .contact-form input, .contact-form textarea{
+    width:100%;padding:12px 15px;margin-bottom:20px;border:none;border-radius:10px;
+    background:rgba(255,255,255,0.1);color:#fff;font-size:14px;outline:none;
+  }
+  .contact-form textarea{resize:none;height:150px;}
+  .contact-form button{
+    background: linear-gradient(135deg,#00e676,#00bcd4);color:#000;padding:12px 25px;
+    border:none;border-radius:30px;font-weight:600;cursor:pointer;transition:0.3s;
+  }
+  .contact-form button:hover{transform:scale(1.05);box-shadow:0 0 15px #00e676;}
+
+  /* ===== Footer ===== */
+  footer{
+    background:#000;text-align:center;padding:25px;font-size:14px;
+    border-top:1px solid rgba(255,255,255,0.2);
+  }
+  .socials a{margin:0 10px;color:#00e676;font-size:18px;text-decoration:none;transition:0.3s;}
+  .socials a:hover{color:#fff;}
+
+  /* ===== Animations ===== */
+  @keyframes fadeInDown{from{opacity:0;transform:translateY(-60px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ===== Responsive ===== */
+  @media(max-width:768px){
+    nav ul{position:absolute;top:70px;right:0;width:200px;background:rgba(0,0,0,0.95);flex-direction:column;align-items:center;gap:20px;max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+    nav ul.active{max-height:400px;padding:20px 0;}
+    .menu-toggle{display:flex;}
+    .contact-container{flex-direction:column;gap:30px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>Cricket Pro</h1>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <nav>
+      <ul id="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./news.html">News</a></li>
+        <li><a href="./matches.html">Matches</a></li>
+        <li><a href="./players.html">Players</a></li>
+        <li><a href="./contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Contact Cricket Pro</h2>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section>
+    <h2>Get in Touch</h2>
+    <div class="contact-container">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h3>Reach Us</h3>
+        <p>📍 Boring Road Patna,bihar, India</p>
+        <p>📧 ik8301897@gmail.com</p>
+        <p>📞 9708843250</p>
+        <p>Follow us on social media for latest updates.</p>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h3>Send a Message</h3>
+        <form>
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="socials">
+      <a href="#">🌐</a>
+      <a href="#">📘</a>
+      <a href="#">🐦</a>
+      <a href="#">▶️</a>
+    </div>
+    <p>© 2025 Cricket Pro | Designed for True Cricket Lovers</p>
+  </footer>
+
+  <!-- JS for Mobile Menu -->
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      menuToggle.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>

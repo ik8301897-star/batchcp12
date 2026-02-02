@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Study Notes Hub | Professional</title>
+
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+    body{background:#f2f4f8;color:#222;}
+    header{
+        background:#0a3d62;padding:22px;color:#fff;text-align:center;
+        font-size:1.9rem;font-weight:600;letter-spacing:.5px;
+        box-shadow:0 2px 10px rgba(0,0,0,.2);
+    }
+
+    .container{width:92%;max-width:1250px;margin:30px auto;}
+
+    .filters-box{
+        background:#fff;padding:20px;border-radius:12px;
+        display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+        box-shadow:0 4px 14px rgba(0,0,0,.08);
+    }
+
+    select,input{
+        padding:10px 14px;border:1px solid #ccc;border-radius:8px;font-size:15px;
+    }
+
+    .chip{
+        padding:8px 16px;background:#eaeaea;border-radius:20px;cursor:pointer;
+        font-size:14px;transition:.25s;font-weight:500;
+    }
+    .chip.active{background:#0a3d62;color:#fff;}
+
+    .notes-grid{
+        margin-top:25px;
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+        gap:20px;
+    }
+
+    .card{
+        background:#fff;padding:20px;border-radius:14px;
+        box-shadow:0 4px 12px rgba(0,0,0,.08);
+        transition:.3s;border-left:5px solid #0a3d62;
+    }
+    .card:hover{
+        transform:translateY(-5px);
+        box-shadow:0 8px 18px rgba(0,0,0,.12);
+    }
+    .card h3{font-size:1.3rem;margin-bottom:8px;color:#0a3d62;font-weight:600;}
+    .card p{font-size:.95rem;margin-bottom:12px;color:#333;}
+
+    .open-btn{
+        padding:12px 18px;
+        background:linear-gradient(135deg,#0a3d62,#145da0);
+        color:#fff;border:none;border-radius:10px;
+        font-size:15px;font-weight:600;cursor:pointer;width:100%;
+        transition:.3s;
+        box-shadow:0 4px 10px rgba(0,0,0,.15);
+    }
+
+    .open-btn:hover{
+        transform:translateY(-3px) scale(1.02);
+        box-shadow:0 6px 14px rgba(0,0,0,.22);
+        background:linear-gradient(135deg,#07406d,#0a3d62);
+    }
+
+    /* FULL SCREEN MODAL */
+    .modal{
+        position:fixed;inset:0;background:rgba(0,0,0,.75);
+        display:flex;align-items:center;justify-content:center;
+        opacity:0;pointer-events:none;transition:.3s;
+    }
+    .modal.active{opacity:1;pointer-events:auto;}
+
+    .modal-content{
+        background:#fff;width:100%;height:100%;border-radius:0;
+        padding:30px;overflow:auto;animation:slideUp .35s ease;
+    }
+
+    @keyframes slideUp{
+        from{transform:translateY(40px);opacity:0;}
+        to{transform:translateY(0);opacity:1;}
+    }
+
+    .modal-content h2{color:#0a3d62;margin-bottom:10px;}
+    .close-btn{
+        background:#c0392b;color:#fff;padding:8px 14px;border:none;
+        border-radius:6px;cursor:pointer;float:right;
+    }
+</style>
+
+</head>
+<body>
+
+<header>📘 Study Notes Hub — Class 9 to 12</header>
+
+<div class="container">
+
+<div class="filters-box">
+    <select id="classSelect">
+        <option value="all">Select Class</option>
+        <option value="9">Class 9</option>
+        <option value="10">Class 10</option>
+        <option value="11">Class 11</option>
+        <option value="12">Class 12</option>
+    </select>
+
+    <select id="streamSelect">
+        <option value="all">Select Stream</option>
+        <option value="Science">Science</option>
+        <option value="Commerce">Commerce</option>
+        <option value="Arts">Arts</option>
+    </select>
+
+    <select id="subjectSelect">
+        <option value="all">Select Subject</option>
+        <option value="Physics">Physics</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Maths">Maths</option>
+        <option value="Biology">Biology</option>
+        <option value="History">History</option>
+        <option value="Geography">Geography</option>
+        <option value="Economics">Economics</option>
+        <option value="Accountancy">Accountancy</option>
+    </select>
+
+    <div style="display:flex;gap:10px;align-items:center;">
+        <span class="chip active" data-type="all">All</span>
+        <span class="chip" data-type="Notes">Notes</span>
+        <span class="chip" data-type="PYQ">PYQ</span>
+        <span class="chip" data-type="Imp">Important</span>
+    </div>
+</div>
+
+<div class="notes-grid" id="notesArea"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">Close</button>
+    <h2 id="modalTitle"></h2>
+    <p id="modalContent"></p>
+  </div>
+</div>
+
+<script>
+
+/* -------- FIXED SAMPLE DATA -------- */
+const data = [
+  {
+    class: "9",
+    stream: "Science",
+    subject: "Physics",
+    type: "Notes",
+    chapter: "Motion – Class 9",
+    summary: "Full notes with formulas & diagrams.",
+    content: `
+      <h3> 1. What is Motion?</h3>
+           <br><b>Solution:</b></br>
+           <P> An object is said to be in motion if its position changes with time.</P>
+           <b> Examples:</b>
+           <li> A moving car</li>
+           <li> A falling stone</li>
+           <li> A rotating fan</li>
+           <p> If the position does not change with time, the object is at rest.</p>
+
+  <br><h3>2. Types of Motion</h3></br>
+  <h4><b>1. Translatory Motion</b></h4>
+ <li> Object moves from one point to another.</li>
+ <li> Examples: moving bus.</li>
+ <h4><b> 2. Rotatory Motion</b></h4>
+  <li> Object rotates around a fixed axis.</li>
+  <li> Example: spinning top, fan blades.</li>
+  <h4><b>3. Oscilatory Motion</b></h4>
+     <li> Back and forth motion.</li>
+      <li> Example:pendulum,swing.</li>
+      <h4><b> 4. Periodic Motion</b></h4>
+       <li> Motion repeats after fixed time intervals.</li>
+       <li> Example: Earth revolving around Sun.</li>
+
+       <br><h3>3. Distance and Displacement </h3></br>
+       <b> Distance</b>
+       <li> Total path covered.</li>
+       <li> Scalar quantity.</li>
+      <li> Never decreases.</li>
+      <li> Example: If you walk 4m east + 3m west <b>&rightarrow;</b> distance = 7m.</li>
+       <b> Displacement</b>
+           <li> Shortest straight-line distance between initial and final position.</li><li> Vector quantity.</li>
+         <li> can be 0 </li>
+          <li> Example: If you start at home <b>&rightarrow;</b> go to market <b>&rightarrow;</b> come back 
+          home <b>&rightarrow;</b> displacement=0.</li>
+
+      <br><h3>4. Speed and Velocity </h3></br>
+      <b> Speed</b>
+    <li> Rate of change of distance.</li>
+      <li> Scalar quantity.</li>
+       Speed= Distance/Time</p>
+
+      <b> Velocity</b>
+      <li> Rate of change of displacement.</li>
+      <li> Vector quantity.</li> 
+      <p> Velocity= Displacement/Time</p>
+      <b> Uniform Speed/ Velocity</b> 
+      <li> Equal distance/displacement covered in equal intervals of time.</li>
+      <b> Non-uniform Speed/Velocity</b>
+   <li> Unequal distance/displacement in equal intervals</li>
+
+  <br><h3>5. Acceleration </h3></br>
+   <p> Acceleration=change in velocity/Time taken</p>
+  <p> a=(v-u)/t</p>
+  <b> Where:</b>
+  <li> u=initial velocity</li>
+  <li> v=final velocity</li> 
+  <li> t=time</li>
+  <p> Units:m/s<sup>2</sup></p>
+       <h4> Types:</h4>
+        <li> Positive acceleration&rightarrow; speed increased.</li>
+      <li> Negative acceleration(Retardation)&rightarrow; Speed decreases.</li>
+     <li> Zero acceleration&rightarrow; uniform velocity.</li>
+
+       <br><h3>6. Graphical Representation of Motion </h3></br>
+ <b> A. Distance-Time Graph</b>
+      <li> Straight line&rightarrow; uniform speed.</li>
+      <li> Curved line &rightarrow; non-uniform speed.</li>
+     <li> Horizontal line &rightarrow; object at rest.</li>
+     <b> B. Velocity- Time Graph </b>
+      <li> Slope of graph = acceleration </li>
+          <li> Area under graph = distance travelled</li>
+         <b> Shapes:</b>
+         <li> Upward sloping line&rightarrow; accelerating</li>
+         <li> Downward sloping line &rightarrow; decelerating</li>
+         <li> Horizontal line&rightarrow; constant velocity</li>
+
+         <br><h3>7. Equations of Motion </h3></br>
+         <b> For uniform acceleration:</b>
+         <p> 1. v=u+at</p>
+         <p> 2. s=ut+&#189;at&#178;</p>
+         <p> 3. v&#178;=u&#178;+2as</p>
+         <b> Where</b>
+         <li> s=displacement</li>
+         <li> u=initial velocity</li>
+         <li> v=final velocity</li>
+         <li> a=acceleration</li>
+         <li> t=time</li>
+
+         <br><h3>8. Uniform Circular Motion </h3></br>
+         <li> Motion of an object in a circular path with constant speed.</li>
+         <li> Speed is constant but velocity changes (because direction changes).</li>
+         <li> Example: satelite around earth.</li>
+
+          <br><h3>9. Average Speed and Average Velocity </h3></br>
+          <p> Average Speed=Total distance/Total time</p>
+          <p> Average Velocity=Total displacement/Total time</p>
+
+            <br><h3>10. Difference Between Distance & Displacement  </h3></br>
+    `
+  }
+];
+
+const classSel=document.getElementById('classSelect');
+const streamSel=document.getElementById('streamSelect');
+const subjectSel=document.getElementById('subjectSelect');
+const chips=document.querySelectorAll('.chip');
+let currentType="all";
+
+chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    currentType=c.dataset.type;
+    render();
+}));
+
+function render(){
+    const area=document.getElementById('notesArea');
+    area.innerHTML="";
+
+    data.forEach(n=>{
+        if(
+            (classSel.value==='all' || classSel.value===n.class) &&
+            (streamSel.value==='all' || streamSel.value===n.stream) &&
+            (subjectSel.value==='all' || subjectSel.value===n.subject) &&
+            (currentType==='all' || currentType===n.type)
+        ){
+            area.innerHTML+=`
+                <div class='card'>
+                    <h3>${n.chapter}</h3>
+                    <p>${n.summary}</p>
+                    <button class='open-btn' onclick='openModal(${JSON.stringify(JSON.stringify(n))})'>
+                        Open
+                    </button>
+                </div>
+            `;
+        }
+    });
+}
+render();
+
+function openModal(obj){
+    const n=JSON.parse(obj);
+    document.getElementById('modalTitle').innerText=n.chapter+" ("+n.type+")";
+    document.getElementById('modalContent').innerHTML=n.content;
+    document.getElementById('modal').classList.add('active');
+}
+function closeModal(){
+    document.getElementById('modal').classList.remove('active');
+}
+</script>
+
+</body>
+</html>

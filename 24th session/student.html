@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DPS - Students</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #e9f0ff, #f8faff);
+      color: #333;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #003b8e, #004aad);
+      color: white;
+      text-align: center;
+      padding: 18px 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background 0.3s;
+    }
+
+    header h1 {
+      font-size: 1.8em;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    nav {
+      margin-top: 8px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 14px;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background: #ffd700;
+    }
+
+    section {
+      padding: 60px 8%;
+      background: #fff;
+      margin: 60px auto;
+      border-radius: 16px;
+      max-width: 1000px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    h2 {
+      color: #004aad;
+      font-size: 2em;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      width: 60%;
+      height: 3px;
+      left: 20%;
+      bottom: -6px;
+      background: #004aad;
+      border-radius: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+      background: #004aad;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f6f8ff;
+    }
+
+    tr:hover {
+      background: #eaf0ff;
+      transform: scale(1.01);
+      transition: all 0.2s ease-in-out;
+    }
+
+    footer {
+      background: linear-gradient(90deg, #003b8e, #004aad);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.95em;
+      letter-spacing: 0.3px;
+      margin-top: 50px;
+      box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Responsive Table for Mobile */
+    @media (max-width: 700px) {
+      table, th, td {
+        font-size: 0.9em;
+      }
+      section {
+        padding: 40px 5%;
+      }
+      h2 {
+        font-size: 1.6em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Delhi Public School</h1>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./student.html" class="active">Students</a>
+      <a href="./teacher.html">Teachers</a>
+      <a href="./result.html">Results</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Our Students</h2>
+    <table>
+      <tr><th>Roll No</th><th>Name</th><th>Class</th><th>Section</th></tr>
+      <tr><td>1</td><td>Aarav Sharma</td><td>10</td><td>A</td></tr>
+      <tr><td>2</td><td>Priya Verma</td><td>9</td><td>B</td></tr>
+      <tr><td>3</td><td>Rohan Gupta</td><td>8</td><td>A</td></tr>
+      <tr><td>4</td><td>Simran Kaur</td><td>7</td><td>C</td></tr>
+      <tr><td>5</td><td>Aditya Mehta</td><td>6</td><td>B</td></tr>
+      <tr><td>6</td><td>Ananya Singh</td><td>5</td><td>A</td></tr>
+      <tr><td>7</td><td>Vikram Rao</td><td>10</td><td>C</td></tr>
+    </table>
+  </section>
+
+  <footer>© 2025 Delhi Public School | Designed by DPS Web Team</footer>
+
+  <script>
+    // Welcome animation
+    document.addEventListener("DOMContentLoaded", () => {
+      const name = "Welcome to DPS Students Page!";
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i < name.length) {
+          document.title = name.substring(0, i + 1);
+          i++;
+        } else {
+          clearInterval(interval);
+          setTimeout(() => document.title = "DPS - Students", 1500);
+        }
+      }, 100);
+    });
+
+    
+    window.addEventListener("scroll", () => {
+      const header = document.querySelector("header");
+      if (window.scrollY > 40) {
+        header.style.background = "#002f6c";
+      } else {
+        header.style.background = "linear-gradient(90deg, #003b8e, #004aad)";
+      }
+    });
+  </script>
+</body>
+</html>

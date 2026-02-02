@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGMI Hub - Login</title>
+  <style>
+    /* ===== Reset ===== */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Poppins',sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden;}
+
+    /* ===== Navbar ===== */
+    header{
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(15,15,15,0.8);
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 10%;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+    .logo{
+      font-size:28px;font-weight:700;color:#f9a825;text-transform:uppercase;
+      text-shadow:0 0 15px rgba(249,168,37,0.7);
+      animation:glow 2s infinite alternate;
+    }
+    nav ul{
+      list-style:none;display:flex;gap:30px;
+    }
+    nav ul li a{
+      color:#fff;text-decoration:none;position:relative;font-weight:500;
+      transition:color 0.3s ease;
+    }
+    nav ul li a::after{
+      content:'';position:absolute;left:0;bottom:-5px;width:0;height:3px;
+      background:#f9a825;
+      box-shadow:0 0 10px #f9a825,0 0 20px #f9a825;
+      transition:width 0.3s ease;
+    }
+    nav ul li a:hover{color:#0ba820;text-shadow:0 0 8px #f9a825;}
+    nav ul li a:hover::after{width:100%;}
+    nav ul li a.active{color:#f9a825;}
+
+    /* ===== Responsive Navbar ===== */
+    .menu-toggle{
+      display:none;flex-direction:column;cursor:pointer;
+      width:30px;height:25px;justify-content:space-between;
+      transition:0.3s;
+    }
+    .menu-toggle span{
+      background:#fff;height:3px;width:100%;border-radius:2px;
+      transition:0.4s;
+    }
+    .menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,6px);}
+    .menu-toggle.active span:nth-child(2){opacity:0;}
+    .menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-6px);}
+    @media(max-width:768px){
+      nav ul{
+        position:absolute;
+        top:70px; right:-100%;
+        flex-direction:column;
+        background:#111;
+        width:220px;
+        padding:20px;
+        text-align:left;
+        transition:0.4s ease;
+        border-left:2px solid #f9a825;
+        height:100vh;
+      }
+      nav ul.show{ right:0; }
+      .menu-toggle{ display:flex; }
+    }
+
+    /* ===== Animated BG ===== */
+    .login-hero{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(120deg,#0a0a0a,#111,#0a0a0a);
+      animation:bgShift 15s linear infinite alternate;
+    }
+    @keyframes bgShift{
+      0%{background-position:0 0;}
+      100%{background-position:100% 100%;}
+    }
+    .floating-circle{
+      position:absolute;
+      border-radius:50%;
+      opacity:0.2;
+      animation:floating 20s infinite;
+      mix-blend-mode:screen;
+    }
+    @keyframes floating{
+      0%{transform:translateY(0) translateX(0);}
+      50%{transform:translateY(-40px) translateX(40px);}
+      100%{transform:translateY(0) translateX(0);}
+    }
+
+    /* ===== Login Form ===== */
+    .login-box{
+      position:relative;
+      z-index:1;
+      background:rgba(25,12,16,0.85);
+      padding:40px 30px;
+      border-radius:15px;
+      box-shadow:0 5px 30px rgba(249,168,37,0.7);
+      width:350px;
+      animation:fadeUp 1.5s ease;
+      text-align:center;
+      border:1px solid #f9a825;
+    }
+    .login-box h2{
+      color:#f9a825;
+      margin-bottom:25px;
+      text-shadow:0 0 10px #000;
+      animation:textGlow 2s infinite alternate;
+    }
+    @keyframes textGlow{
+      0%{text-shadow:0 0 10px #f9a825;}
+      100%{text-shadow:0 0 20px #f9a825,0 0 40px #f9a825;}
+    }
+    .login-box input{
+      width:100%;
+      padding:12px 15px;
+      margin:12px 0;
+      border:none;
+      border-radius:8px;
+      outline:none;
+      font-size:16px;
+      background:#222;
+      color:#fff;
+      transition:0.3s, box-shadow 0.5s;
+    }
+    .login-box input:focus{
+      background:#333;
+      box-shadow:0 0 15px #f9a825, 0 0 25px #f9a825 inset;
+    }
+    .login-box button{
+      width:100%;
+      padding:12px;
+      margin-top:15px;
+      background:#f9a825;
+      border:none;
+      border-radius:8px;
+      font-size:18px;
+      font-weight:600;
+      color:#0a0a0a;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 0 10px #f9a825;
+    }
+    .login-box button:hover{
+      background:#fff176;
+      transform:scale(1.05) rotate(-1deg);
+      box-shadow:0 0 25px #f9a825, 0 0 50px #f9a825 inset;
+    }
+    .login-box a{
+      display:block;
+      margin-top:15px;
+      color:#ddd;
+      text-decoration:none;
+      font-size:14px;
+      transition:0.3s;
+    }
+    .login-box a:hover{
+      color:#f9a825;
+      text-shadow:0 0 10px #f9a825;
+    }
+
+    /* ===== Footer ===== */
+    footer{
+      background:#111;padding:20px;text-align:center;color:#aaa;
+      border-top:1px solid #333;margin-top:30px;
+      transition:0.3s;
+    }
+    footer:hover{color:#fff;text-shadow:0 0 10px #f9a825;}
+
+    /* ===== Animations ===== */
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(40px);}100%{opacity:1;transform:translateY(0);}}
+    @keyframes glow{from{text-shadow:0 0 10px #f9a825;}to{text-shadow:0 0 25px #f9a825,0 0 50px #f9a825;}}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">BGMI Hub</div>
+    <nav>
+      <ul id="menuList">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./services.html">Services</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="./login.html" class="active">Login</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Login Hero -->
+  <section class="login-hero">
+    <!-- Floating circles for effect -->
+    <div class="floating-circle" style="width:100px;height:100px;top:20%;left:10%;background:#f9a825;"></div>
+    <div class="floating-circle" style="width:60px;height:60px;top:50%;left:80%;background:#f9a825;"></div>
+    <div class="floating-circle" style="width:80px;height:80px;top:70%;left:30%;background:#f9a825;"></div>
+
+    <div class="login-box">
+      <h2>Login to BGMI Hub</h2>
+      <input type="text" placeholder="Username" required>
+      <input type="password" placeholder="Password" required>
+      <button>Login</button>
+      <a href="#">Forgot Password?</a>
+      <a href="register.html">Create New Account</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MY BGMI HUB | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById("menuList").classList.toggle("show");
+      document.getElementById("menuToggle").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>

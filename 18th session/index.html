@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Development Products</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{background:#f5f5f5;padding:30px;color:#333;}
+
+  h1{text-align:center;margin-bottom:25px;color:#ff5722;}
+
+  /* ===== FILTER BAR ===== */
+  .filter-bar{
+    max-width:1200px;
+    margin:0 auto 30px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+  }
+  .filter-bar input, .filter-bar select{
+    padding:10px 15px;
+    font-size:14px;
+    border-radius:8px;
+    border:2px solid #ddd;
+    outline:none;
+    transition:0.3s;
+  }
+  .filter-bar input:focus, .filter-bar select:focus{
+    border-color:#ff5722;
+    box-shadow:0 0 6px rgba(255,87,34,0.3);
+  }
+
+  /* ===== GRID CONTAINER ===== */
+  #container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+
+  /* ===== CARD STYLE ===== */
+  .card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.15);}
+  .card img{width:100%;height:180px;object-fit:cover;transition: transform 0.3s ease;}
+  .card:hover img{transform: scale(1.05);}
+  .card-content{padding:15px 20px;flex-grow:1;display:flex;flex-direction:column;justify-content:space-between;}
+  .card-content h2{font-size:18px;margin-bottom:8px;color:#222;}
+  .price{font-size:16px;color:#ff5722;font-weight:600;margin-bottom:6px;}
+  .rating{font-size:14px;color:#fbc02d;font-weight:500;margin-bottom:6px;}
+  
+  /* ===== FAVORITE BUTTON ===== */
+  .favorite-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#fff;
+    border:none;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  .favorite-btn.fav{color:#ff5722;}
+  .favorite-btn:hover{transform:scale(1.2);}
+
+  @media(max-width:600px){
+    #container{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<h1>Web Development Products</h1>
+
+<div class="filter-bar">
+  <input type="text" id="searchInput" placeholder="Search product...">
+  <select id="priceFilter">
+    <option value="all">All Prices</option>
+    <option value="100-200">₹100 - ₹200</option>
+    <option value="200-400">₹200 - ₹400</option>
+    <option value="400-600">₹400 - ₹600</option>
+  </select>
+</div>
+
+<div id="container"></div>
+
+<script>
+let container = document.getElementById("container");
+let searchInput = document.getElementById("searchInput");
+let priceFilter = document.getElementById("priceFilter");
+
+let allProducts = [];
+let favorites = new Set(); // store favorite product IDs
+
+// Random price generator if API price missing
+function getPrice(){return (Math.random()*500+100).toFixed(0);}
+
+// Fetch API Data
+async function getData(){
+  try{
+    let res = await fetch("https://dummyjson.com/products");
+    let data = await res.json();
+    allProducts = data.products.map(p=>({...p,price:p.price?p.price:getPrice()}));
+    displayProducts(allProducts);
+  }catch(err){
+    console.error(err);
+    container.innerHTML="<p style='color:red;text-align:center;'>Failed to load products!</p>";
+  }
+}
+
+// Display Cards
+function displayProducts(products){
+  container.innerHTML="";
+  if(products.length===0){
+    container.innerHTML="<p style='grid-column:1/-1;text-align:center;'>No products found 😢</p>";
+    return;
+  }
+  products.forEach(p=>{
+    let card = document.createElement("div");
+    card.classList.add("card");
+
+    let favClass = favorites.has(p.id) ? "fav" : "";
+
+    card.innerHTML=`
+      <img src="${p.images[0]}" alt="${p.title}">
+      <button class="favorite-btn ${favClass}">❤️</button>
+      <div class="card-content">
+        <h2>${p.title}</h2>
+        <p class="price">₹${p.price}</p>
+        <p class="rating">⭐ ${p.rating}</p>
+      </div>
+    `;
+
+    // Favorite button toggle
+    const favBtn = card.querySelector(".favorite-btn");
+    favBtn.addEventListener("click",()=>{
+      if(favorites.has(p.id)){
+        favorites.delete(p.id);
+        favBtn.classList.remove("fav");
+      } else {
+        favorites.add(p.id);
+        favBtn.classList.add("fav");
+      }
+    });
+
+    container.appendChild(card);
+  });
+}
+
+// Filter products by search & price
+function filterProducts(){
+  const query = searchInput.value.toLowerCase();
+  const priceVal = priceFilter.value;
+
+  const filtered = allProducts.filter(p=>{
+    let matchText = p.title.toLowerCase().includes(query);
+    let matchPrice = true;
+
+    if(priceVal !== "all"){
+      const [min,max] = priceVal.split("-").map(Number);
+      matchPrice = p.price >= min && p.price <= max;
+    }
+    return matchText && matchPrice;
+  });
+
+  displayProducts(filtered);
+}
+
+searchInput.addEventListener("input",filterProducts);
+priceFilter.addEventListener("change",filterProducts);
+
+getData();
+</script>
+
+</body>
+</html>

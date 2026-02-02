@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Pro - Home</title>
+<style>
+  /* ===== Reset ===== */
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#0b0f0e;color:#fff;overflow-x:hidden;}
+
+  /* ===== Navbar ===== */
+  header{
+    position:fixed;top:0;left:0;width:100%;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 50px;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(12px);
+    z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  header h1{
+    font-size:28px;font-weight:700;color:#00e676;letter-spacing:1px;
+  }
+  nav{
+    display:flex;align-items:center;gap:30px;
+  }
+  nav ul{
+    display:flex;list-style:none;gap:25px;
+  }
+  nav ul li a{
+    color:#fff;text-decoration:none;font-weight:500;font-size:16px;
+    position:relative;padding:6px 10px;transition:0.4s;
+  }
+  nav ul li a::after{
+    content:"";position:absolute;width:0;height:3px;
+    background:linear-gradient(90deg,#00e676,#00bcd4);
+    bottom:-5px;left:0;border-radius:4px;
+    transition:width 0.4s ease;box-shadow:0 0 8px rgba(0,230,118,0.7);
+  }
+  nav ul li a:hover{
+    color:#00e676;text-shadow:0 0 10px #00e676;
+  }
+  nav ul li a:hover::after{width:100%;}
+  nav ul li a.active{color:#00e676;font-weight:600;}
+  nav ul li a.active::after{width:100%;}
+
+  /* ===== Hamburger ===== */
+  .menu-toggle{
+    display:none;flex-direction:column;gap:5px;cursor:pointer;
+  }
+  .menu-toggle span{
+    width:25px;height:3px;background:#fff;border-radius:5px;
+    transition:0.3s;
+  }
+
+  /* ===== Hero Section ===== */
+  .hero{
+    height:100vh;
+    background:url(https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y3JpY2tldHxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000) center/cover no-repeat;
+    position:relative;display:flex;justify-content:center;align-items:center;text-align:center;
+  }
+  .hero::after{
+    content:"";position:absolute;top:0;left:0;width:100%;height:100%;background: rgba(0,0,0,0.65);
+  }
+  .hero-content{position:relative;z-index:1;max-width:800px;padding:20px;}
+  .hero-content h2{font-size:54px;color:#00e676;margin-bottom:15px;animation:fadeInDown 1s ease;}
+  .hero-content h3{
+    font-size:22px;margin-bottom:30px;color:#ddd;height:30px;
+    overflow:hidden;white-space:nowrap;border-right:3px solid #00e676;
+    animation:typing 4s steps(40) infinite alternate;
+  }
+  .btn{
+    background: linear-gradient(135deg,#00e676,#00bcd4);
+    padding:14px 35px;color:#000;border-radius:30px;text-decoration:none;font-weight:600;
+    transition:0.3s;
+  }
+  .btn:hover{transform: scale(1.08);box-shadow:0 0 15px #00e676;}
+
+  /* ===== Features Section ===== */
+  section{padding:80px 10%;text-align:center;}
+  section h2{font-size:34px;margin-bottom:20px;color:#00e676;}
+  .features{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;margin-top:40px;
+  }
+  .feature-card{
+    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+    border-radius:15px;padding:30px 20px;transition: all 0.4s ease;cursor:pointer;
+  }
+  .feature-card:hover{
+    transform:translateY(-12px) scale(1.05);
+    background: rgba(0,230,118,0.15);
+    border-color:#00e676;
+    box-shadow:0 0 25px rgba(0,230,118,0.6);
+  }
+  .feature-card h3 { margin-bottom: 12px; color: #fff; }
+  .feature-card p { font-size: 14px; color: #ccc; }
+
+  /* ===== Footer ===== */
+  footer{
+    background:#000;text-align:center;padding:25px;font-size:14px;
+    border-top:1px solid rgba(255,255,255,0.2);
+  }
+  .socials a{margin:0 10px;color:#00e676;font-size:18px;text-decoration:none;transition:0.3s;}
+  .socials a:hover{color:#fff;}
+
+  /* ===== Animations ===== */
+  @keyframes fadeInDown{from{opacity:0;transform:translateY(-60px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes typing{from{width:0;}to{width:100%;}}
+
+  /* ===== Responsive ===== */
+  @media(max-width:768px){
+    nav ul{position:absolute;top:70px;right:0;width:200px;background:rgba(0,0,0,0.95);flex-direction:column;align-items:center;gap:20px;max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+    nav ul.active{max-height:400px;padding:20px 0;}
+    .menu-toggle{display:flex;flex-direction:column;gap:5px;cursor:pointer;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>Cricket Pro</h1>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav>
+      <ul id="nav-links">
+        <li><a href="./index.html" class="active">Home</a></li>
+        <li><a href="./news.html">News</a></li>
+        <li><a href="./matches.html">Matches</a></li>
+        <li><a href="./players.html">Players</a></li>
+       
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Welcome to Cricket Pro</h2>
+      <h3>Live Scores | Latest News | Player Stats</h3>
+      <a href="#" class="btn">Explore Now</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section>
+    <h2>Why Fans Love Us?</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>⚡ Instant Live Scores</h3>
+        <p>Never miss a ball! Stay updated with live match commentary and stats.</p>
+      </div>
+      <div class="feature-card">
+        <h3>📰 Hot Cricket News</h3>
+        <p>All trending cricket stories and expert analysis at one place.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🏏 Player Insights</h3>
+        <p>Detailed stats of your favorite cricketers and match highlights.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="socials">
+      <a href="#">🌐</a>
+      <a href="#">📘</a>
+      <a href="#">🐦</a>
+      <a href="#">▶️</a>
+    </div>
+    <p>© 2025 Cricket Pro | Designed for True Cricket Lovers</p>
+  </footer>
+
+  <!-- JS for Mobile Menu -->
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      menuToggle.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>

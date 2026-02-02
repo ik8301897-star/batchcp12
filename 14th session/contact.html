@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us – India Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{background:#f7f8f8;color:#333;line-height:1.6;}
+  a{text-decoration:none;color:inherit;}
+
+  /* Navbar */
+  .navbar{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:#fff;
+    position:sticky;top:0;z-index:1000;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+  .navbar .logo{font-size:24px;font-weight:700;color:#ff5722;}
+  .navbar ul{display:flex;gap:25px;list-style:none;}
+  .navbar li{font-weight:500;position:relative;}
+  .navbar li::after{content:'';display:block;height:2px;width:0;background:#ff5722;transition:width 0.3s;
+    position:absolute;bottom:-5px;left:0;}
+  .navbar li:hover::after{width:100%;}
+  .hamburger{display:none;flex-direction:column;cursor:pointer;gap:5px;}
+  .hamburger div{width:25px;height:3px;background-color:#333;}
+
+  /* Hero */
+  .hero{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:100px 20px;
+    background:url(https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg) no-repeat center/cover;
+    color:#fff;position:relative;
+  }
+  .hero::after{
+    content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.5);z-index:0;
+  }
+  .hero h1,.hero p{z-index:1;position:relative;}
+  .hero h1{font-size:48px;margin-bottom:20px;text-shadow:2px 2px 6px rgba(0,0,0,0.6);}
+  .hero p{font-size:18px;max-width:700px;text-shadow:1px 1px 5px (0,0,0,0.5);}
+
+  /* Contact Section */
+  .contact-section{padding:80px 20px;max-width:1200px;margin:auto;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:50px;}
+  .contact-info{display:flex;flex-direction:column;gap:20px;}
+  .contact-info h2{color:#ff5722;font-size:32px;margin-bottom:10px;}
+  .contact-info p{font-size:16px;color:#444;}
+  .info-box{display:flex;align-items:center;gap:15px;background:#fff;padding:15px;border-radius:8px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);transition:transform 0.3s;}
+  .info-box:hover{transform:translateY(-5px);}
+  .info-box i{font-size:22px;color:#ff5722;}
+
+  /* Contact Form */
+  .contact-form{background:#fff;padding:40px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+  .contact-form h3{text-align:center;margin-bottom:25px;color:#4e157e;font-size:28px;}
+  form{display:flex;flex-direction:column;gap:20px;}
+  input,textarea{width:100%;padding:12px 15px;border:1px solid #ccc;border-radius:6px;font-size:15px;transition:border 0.3s;}
+  input:focus,textarea:focus{border-color:#ff5722;outline:none;}
+  textarea{resize:none;height:130px;}
+  button{
+    padding:12px;background:#ff5722;color:#fff;font-size:16px;font-weight:600;
+    border:none;border-radius:6px;cursor:pointer;transition:background 0.3s;
+  }
+  button:hover{background:#4e157e;}
+
+  /* Footer */
+  footer{background:#333;color:#fff;text-align:center;padding:25px 0;margin-top:60px;}
+
+  /* Responsive */
+  @media(max-width:768px){
+    .navbar ul{display:none;flex-direction:column;gap:20px;background:#111;
+      position:absolute;top:60px;right:0;width:200px;padding:15px;border-radius:5px;}
+    .navbar ul.active{display:flex;}
+    .hamburger{display:flex;}
+  }
+</style>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">India Explorer</div>
+  <ul>
+    <li><a href="./index.html">Home</a></li>
+    <li><a href="./about.html">About</a></li>
+    <li><a href="./cities.html">Cities</a></li>
+    <li><a href="./culture.html">Culture</a></li>
+    <li><a href="./contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger"><div></div><div></div><div></div></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Contact Us</h1>
+  <p>We’d love to hear from you! Whether you have questions, feedback, or collaboration ideas — we’re here to help.</p>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+
+  <div class="contact-info">
+    <h2>Get in Touch</h2>
+    <p>Feel free to reach out to us through any of the following ways. We’ll respond as soon as possible.</p>
+
+    <div class="info-box">
+      <i class="fas fa-map-marker-alt"></i>
+      <div>
+        <h4>Address</h4>
+        <p>boring road patna, India</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <i class="fas fa-envelope"></i>
+      <div>
+        <h4>Email</h4>
+        <p>ishukumar200706@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <i class="fas fa-phone-alt"></i>
+      <div>
+        <h4>Phone</h4>
+        <p>9708843250</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <h3>Send Us a Message</h3>
+    <form action="#" method="post">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="text" placeholder="Subject">
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 India Explorer. All rights reserved.
+</footer>
+
+<!-- JS -->
+<script>
+  const hamburger=document.querySelector('.hamburger');
+  const navLinks=document.querySelector('.navbar ul');
+  hamburger.addEventListener('click',()=>{navLinks.classList.toggle('active');});
+</script>
+
+</body>
+</html>

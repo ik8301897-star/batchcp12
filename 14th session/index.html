@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>India Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Reset ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color:rgb(247, 244, 244)(247, 244, 244);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ff5722;
+    }
+
+    .navbar ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .navbar li {
+      font-weight: 500;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: #333;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+      background: url(https://explorerspassage.com/wp-content/uploads/2025/01/taj-mahal-background-scaled.jpg) no-repeat center center/cover;
+      color: #070000;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.925);
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 700px;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 4px rgba(250, 248, 248, 0.5);
+    }
+
+    .hero .btn {
+      background-color: #ff5722;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-weight: 500;
+      transition: 0.3s;
+       
+    }
+
+    .hero .btn:hover {
+      background-color: #075574;
+      
+    }
+
+    /* ===== Featured Cities Section ===== */
+    .section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 50px;
+      color: #ff5722;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background-color: #fcf9fb;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 15px;
+    }
+
+    .card-body h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #640707;
+    }
+
+    .card-body p {
+      font-size: 14px;
+      color: #282e0f;
+    }
+.card-body li {
+      font-size: 14px;
+      color: #282e0f;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(194, 29, 29, 0.15);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      padding: 25px 0;
+    }
+
+    /* ===== Responsive ===== */
+    @media(max-width: 768px) {
+      .navbar ul {
+        display: none;
+        flex-direction: column;
+        gap: 20px;
+        background-color: #0e0000;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        border-radius: 5px;
+      }
+
+      .navbar ul.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">India Explorer</div>
+    <ul>
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./cities.html">Cities</a></li>
+      <li><a href="./culture.html">Culture</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Explore Incredible India</h1>
+    <p>Discover the vibrant culture, stunning cities, and delicious food of India. Start your journey today!</p>
+    <a href="#cities" class="btn">Explore</a>
+  </section>
+
+  <!-- Featured Cities Section -->
+  <section class="section" id="cities">
+    <h2>Featured Cities</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW5kaWElMjBnYXRlfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=3000" alt="Delhi">
+        <div class="card-body">
+          <h3>Delhi</h3>
+          <p>Delhi is India's capital city, officially the National Capital Territory (NCT) of Delhi, a union territory that encompasses the metropolitan area and houses the nation's capital, New Delhi. Known for its rich history, diverse culture, and iconic monuments, Delhi is a bustling megacity with millions of residents. It serves as a vital hub for commerce, transportation, and as a gateway to India's agricultural plains. </p>
+          <h4>Capital and Union Territory
+          </h4>
+          <p>Delhi holds a unique status, functioning as both a capital city and a union territory, with governance shared between the central and Delhi governments. </p>
+          <h4>Rich Heritage</h4>
+          <p>The city boasts a history spanning millennia, serving as the capital for various empires and containing numerous historical monuments and ancient sites. </p>
+          <h4>Cultural Hub</h4>
+          <p>Delhi is recognized for its vibrant culture, famous for its crowded bazaars, a rich tradition of street food like chaat, and a blend of old traditions and modern development. </p>
+          <h4>Metropolitan Area</h4>
+          <p>The term "Delhi" refers to the larger metropolitan area, which includes several districts and neighborhoods, while New Delhi is a specific urban district within it, serving as the official capital. </p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg" alt="Mumbai">
+        <div class="card-body">
+          <h3>Mumbai</h3>
+          <p>Mumbai is the capital of Maharashtra, a global alpha city, and India's financial, commercial, and entertainment hub, known for Bollywood. Located on the Konkan Coast at the mouth of the Ulhas River, it sits on Salsette Island overlooking the Arabian Sea. Key attractions include the Chhatrapati Shivaji Maharaj Terminus and Gateway of India, and it is home to two UNESCO World Heritage Sites: the Elephanta Caves and the Victorian and Art Deco Ensemble. </p>
+          <h4>Culture & Entertainment
+           
+</h4>
+<li>Bollywood: Home to the Indian film industry, often referred to as Bollywood. 
+</li>
+<li>UNESCO World Heritage Sites: Includes the Chhatrapati Shivaji Maharaj Terminus and the Victorian and Art Deco Ensemble of Mumbai. 
+</li>
+<li>Iconic Landmarks: The city features historical sites like the Gateway of India, the scenic Marine Drive, and the Bandra-Worli Sea Link. 
+</li>
+<h4>Attractions
+</h4>
+<li>Chhatrapati Shivaji Maharaj Terminus: A UNESCO World Heritage Site and stunning example of Victorian architecture. 
+</li>
+<li>Gateway of India: An iconic arch built in 1924, a symbol of the city. 
+</li>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.pexels.com/photos/19149591/pexels-photo-19149591.jpeg" alt="Jaipur">
+        <div class="card-body">
+          <h3>Jaipur</h3>
+          <p>Jaipur, India's "Pink City" and the capital of Rajasthan, is India's first planned city, founded in 1727 by Maharaja Sawai Jai Singh II. Known for its iconic Hawa Mahal (Palace of Winds), majestic forts like Amer Fort, and vibrant bazaars, it blends Rajput and Mughal architectural styles. The city's distinct pink-hued architecture, established to welcome a royal visit, and its grid-iron street plan make it a major tourist destination on India's "Golden Triangle". </p>
+          <h4>Notable Attractions
+</h4>
+<li>City Palace: A blend of Mughal and Rajput architecture that houses the Maharaja Sawai Man Singh II Museum. 
+</li>
+<li>Jantar Mantar: An ancient astronomical observatory. 
+</li>
+<li>Amer Fort: A magnificent fort located on a hill overlooking the city. 
+</li>
+<li>Hawa Mahal: The "Palace of Winds," famous for its intricate façade with many small windows. 
+</li>
+<li>Bazaars: Lively markets offering traditional crafts like embroidered leather shoes, blue pottery, and tie-and-dye scarves. 
+</li>
+<h4>Cultural Significance
+</h4>
+<li>Vastu Shastra: The city's design and architecture are influenced by Vastu Shastra, an ancient Indian science of architecture. 
+</li>
+<li>Royal Heritage: The city was the capital of a princely state and is home to the royal family of Jaipur, as well as numerous palaces and forts. 
+</li>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 India Explorer. All rights reserved.
+  </footer>
+
+  <!-- JS for Hamburger -->
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.navbar ul');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>

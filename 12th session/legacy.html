@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virat Kohli – Legacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#0a0f1a;color:#fff;line-height:1.6;}
+  
+  header{
+    position:fixed;top:0;left:0;width:100%;z-index:1000;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 30px;background:rgba(10,15,26,0.95);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo img{width:35px;height:35px;filter:drop-shadow(0 0 5px #00d2ff);}
+  .logo span{font-size:22px;color:#00d2ff;font-weight:700;letter-spacing:1px;}
+  nav{display:flex;gap:20px;}
+  nav a{color:#fff;text-decoration:none;font-weight:500;transition:0.3s;position:relative;}
+  nav a::after{content:"";position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#00d2ff;transition:0.3s;}
+  nav a:hover::after{width:100%;}
+  nav a:hover{color:#00d2ff;}
+  .menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .menu-toggle span{width:25px;height:3px;background:#fff;border-radius:2px;transition:0.3s;}
+  .nav-links{display:flex;gap:20px;align-items:center;}
+  .nav-links.active{position:absolute;top:60px;left:0;width:100%;background:#111a2b;flex-direction:column;padding:20px 0;display:flex;animation:slideDown 0.3s ease;}
+  @keyframes slideDown {from{opacity:0;transform:translateY(-10px);} to{opacity:1;transform:translateY(0);} }
+
+  /* Hero */
+  .hero{
+    height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:url(https://im.rediff.com/cricket/2022/sep/08vk.gif) center/cover no-repeat;
+    position:relative;text-align:center;padding:0 20px;
+  }
+  .hero::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);}
+  .hero-content{position:relative;z-index:1;color:#fff;}
+  .hero h2{font-size:42px;text-shadow:0 3px 10px rgba(0,0,0,0.6);margin-bottom:15px;}
+  .hero p{font-size:18px;opacity:0.9;margin-bottom:25px;}
+
+  /* Legacy Timeline */
+  .timeline{
+    max-width:1200px;margin:80px auto;padding:0 20px;position:relative;
+  }
+  .timeline::before{
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:4px;height:100%;background:#00d2ff;
+  }
+  .event{
+    position:relative;width:50%;padding:25px 30px;margin-bottom:50px;
+    transition:all 0.3s;cursor:pointer;
+  }
+  .event.left{left:0;text-align:right;}
+  .event.right{left:50%;text-align:left;}
+  .event .content{
+    background:#111a2b;padding:20px;border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,210,255,0.2);transition:transform 0.3s,opacity 0.3s;
+    opacity:0;transform:translateY(30px);
+  }
+  .event.visible .content{opacity:1;transform:translateY(0);}
+  .event h3{color:#00d2ff;font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+  .event img{width:28px;height:28px;}
+  .event p{font-size:14px;opacity:0.9;max-height:150px;overflow:hidden;transition:max-height 0.5s;}
+  .event p.expanded{max-height:1000px;}
+  .badge{
+    display:inline-block;background:#00d2ff;color:#0a0f1a;font-weight:600;font-size:12px;padding:5px 12px;
+    border-radius:20px;margin-top:10px;
+  }
+  .dot{
+    position:absolute;top:25px;width:20px;height:20px;background:#00d2ff;border-radius:50%;
+    left:calc(50% - 10px);z-index:1;box-shadow:0 0 15px #00d2ff;transition:0.3s;
+  }
+  .dot:hover{transform:scale(1.3);box-shadow:0 0 30px #00d2ff;}
+
+  /* Footer */
+  footer{background:#111a2b;text-align:center;padding:20px;font-size:14px;opacity:0.7;margin-top:50px;}
+
+  @media(max-width:768px){
+    nav{display:none;}
+    .menu-toggle{display:flex;}
+    .nav-links{display:none;}
+    .hero h2{font-size:28px;}
+    .timeline::before{left:10px;}
+    .event{width:100%;text-align:left;left:0 !important;margin-bottom:40px;}
+    .dot{left:0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://cdn-icons-png.flaticon.com/512/3082/3082030.png" alt="logo">
+    <span>Player Journey</span>
+  </div>
+  <div class="menu-toggle" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <nav class="nav-links">
+    <a href="./index.html">Home</a>
+    <a href="./milestone.html">Milestones</a>
+    <a href="./record.html">Records</a>
+    <a href="./legacy.html">Legacy</a>
+    <a href="./personal life.html">Personal Life</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Virat Kohli – Legacy</h2>
+    <p>Achievements, honors, and contributions that define a cricketing legend.</p>
+  </div>
+</section>
+
+<section class="timeline">
+
+  <!-- Event 1 -->
+  <div class="event left" onclick="toggleText(this)">
+    <div class="dot"></div>
+    <div class="content">
+      <h3><img src="https://cdn-icons-png.flaticon.com/512/64/64113.png" alt="award"> Transformative Leadership</h3>
+      <li>Winning Mentality: Kohli transformed the Indian team into a relentless unit that could compete and dominate globally, particularly in overseas conditions. 
+</li>
+<li>Historic Overseas Success: He led India to their first-ever Test series victory in Australia in 2018-19, a monumental achievement. 
+</li>
+<li>Fitness and Discipline: He made fitness a "religion" in Indian cricket, influencing a generation of players and raising the bar for professional standards. 
+</li>
+     
+    </div>
+  </div>
+
+  <!-- Event 2 -->
+  <div class="event right" onclick="toggleText(this)">
+    <div class="dot"></div>
+    <div class="content">
+      <h3><img src="https://cdn-icons-png.flaticon.com/512/69/69469.png" alt="milestone"> Iconic Batting</h3>
+      <li>Record-Breaker: While not the highest-scoring Indian, Kohli is considered one of the greatest middle-order batters, known for his audacious strokeplay. 
+</li>
+<li>Intensity and Passion: His approach to batting was more visceral and theatrical than that of previous legends, making every performance a spectacle. 
+</li>
+    </div>
+  </div>
+
+  <!-- Event 3 -->
+  <div class="event left" onclick="toggleText(this)">
+    <div class="dot"></div>
+    <div class="content">
+      <h3><img src="https://cdn-icons-png.flaticon.com/512/32/32177.png" alt="records"> Impact on the Game
+</h3>
+      <li>Revitalizing Test Cricket: Kohli's passion and intensity brought much-needed excitement and interest back to the traditional format of Test cricket. 
+</li>
+<li>Instilling Self-Belief: He built a culture of "no excuses and no backing down," changing the Indian team's mindset from underdogs to front-runners. 
+</li>
+<li>Inspiration for a Generation: His work ethic, dedication, and fiery temperament left an indelible mark, inspiring a generation of cricketers and fans. 
+</li>
+    </div>
+  </div>
+
+  <!-- Event 4 -->
+  <div class="event right" onclick="toggleText(this)">
+    <div class="dot"></div>
+    <div class="content">
+      <h3><img src="https://cdn-icons-png.flaticon.com/512/69/69469.png" alt="legacy">Enduring Influence 
+</h3>
+      <li>Beyond Statistics: Kohli's legacy extends beyond his impressive statistics, encompassing the DNA of a team, a renewed love for Test cricket, and a powerful personal example of dedication and resilience.
+</li>
+<li>A Brand and an Icon: His influence has also been seen in endorsements and his ability to connect with diverse audiences as a cricketer, leader, and family man.
+</li>
+    </div>
+  </div>
+
+</section>
+
+<footer>© 2025 Player Journey Map | Designed with ❤️</footer>
+
+<script>
+  function toggleMenu(){document.querySelector(".nav-links").classList.toggle("active");}
+  const events=document.querySelectorAll(".event");
+  const revealOnScroll=()=>{events.forEach(e=>{const rect=e.getBoundingClientRect();if(rect.top<window.innerHeight-100)e.classList.add("visible");});};
+  window.addEventListener("scroll",revealOnScroll);
+  revealOnScroll();
+
+  function toggleText(el){
+    const p=el.querySelector("p");
+    p.classList.toggle("expanded");
+  }
+</script>
+
+</body>
+</html>

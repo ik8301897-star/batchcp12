@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreeFire Hub - Services</title>
+<style>
+  /* Reset */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Arial', sans-serif; background:#0d0d0d; color:#fff; line-height:1.6; }
+  a { text-decoration:none; color:#ff4747; transition:0.3s; }
+  a:hover { color:#fff; }
+  ul { list-style:none; }
+
+  /* Header */
+  header { 
+    background:#1a1a1a; 
+    padding:15px 30px; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    flex-wrap:wrap; 
+    position:sticky; 
+    top:0; 
+    z-index:100; 
+    box-shadow:0 2px 5px rgba(0,0,0,0.5);
+  }
+  header h1 { font-size:28px; color:#ffea00; text-transform:uppercase; letter-spacing:2px; }
+  nav ul { display:flex; gap:20px; flex-wrap:wrap; }
+  nav ul li a { font-weight:bold; position:relative; }
+  nav ul li a::after {
+    content:""; position:absolute; bottom:-5px; left:0; width:0%; height:2px; background:#ff4747; transition:0.3s;
+  }
+  nav ul li a:hover::after { width:100%; }
+
+  /* Hero */
+  .hero {
+    height:60vh;
+    background:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9x9HLAOUtC3ch4y43bOwcB_A7Ab4xOQur-Q&s) no-repeat center/cover;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:0 15px;
+  }
+  .hero::after {
+    content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6);
+  }
+  .hero-content {
+    position:relative; z-index:1; max-width:700px;
+    animation: fadeIn 1.5s ease-out;
+  }
+  .hero h2 { font-size:42px; color:#ffea00; margin-bottom:15px; text-shadow:0px 0px 10px #000; }
+  .hero p { font-size:18px; }
+
+  /* Services Section */
+  .services { 
+    display:grid; 
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+    gap:25px; 
+    padding:50px 30px; 
+  }
+  .service-card {
+    background:#1a1a1a; 
+    padding:30px; 
+    border-radius:15px; 
+    text-align:center; 
+    transition:0.3s; 
+    box-shadow:0px 0px 10px rgba(0,0,0,0.5);
+  }
+  .service-card:hover { transform:translateY(-10px); box-shadow:0px 0px 20px #ff4747; }
+  .service-card h3 { color:#ffea00; margin-bottom:15px; font-size:20px; }
+  .service-card p { font-size:14px; line-height:1.5; }
+
+  /* Footer */
+  footer { 
+    background:#111; text-align:center; padding:20px; font-size:14px; color:#777; margin-top:30px; 
+  }
+  footer a { margin:0 10px; color:#ff4747; }
+  footer a:hover { color:#ffea00; }
+
+  /* Animations */
+  @keyframes fadeIn {
+    0% { opacity:0; transform:translateY(20px); }
+    100% { opacity:1; transform:translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width:1024px) {
+    header { padding:15px 20px; }
+    nav ul { gap:15px; }
+  }
+
+  @media (max-width:768px) {
+    .hero h2 { font-size:32px; }
+    .hero p { font-size:16px; }
+    nav ul { flex-direction:column; align-items:flex-start; gap:10px; margin-top:10px; }
+  }
+
+  @media (max-width:480px) {
+    header h1 { font-size:22px; }
+    .hero h2 { font-size:26px; }
+    .hero p { font-size:14px; }
+    .services { padding:30px 15px; gap:15px; }
+    .service-card { padding:20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <h1>FreeFire Hub</h1>
+  <nav>
+    <ul>
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./service.html">Services</a></li>
+      <li><a href="./tounament.html">Tournaments</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Our Services</h2>
+    <p>Providing top-notch Free Fire resources, training, and event management for players of all levels.</p>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services">
+  <div class="service-card">
+    <h3>Game Updates</h3>
+    <p>Stay informed with the latest Free Fire updates, new characters, skins, and in-game events.</p>
+  </div>
+  <div class="service-card">
+    <h3>Pro Coaching</h3>
+    <p>Receive guidance and strategies from professional players to level up your gameplay.</p>
+  </div>
+  <div class="service-card">
+    <h3>Tournament Hosting</h3>
+    <p>Participate or host competitive Free Fire tournaments with full support and organization.</p>
+  </div>
+  <div class="service-card">
+    <h3>Community Support</h3>
+    <p>Connect with other Free Fire enthusiasts, join squads, and grow your gaming network.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 FreeFire Hub | All Rights Reserved</p>
+  <p>
+    <a href="#">Facebook</a> | 
+    <a href="#">Instagram</a> | 
+    <a href="#">YouTube</a>
+  </p>
+</footer>
+
+</body>
+</html>

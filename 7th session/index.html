@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Student Registration Form</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #2f44b9 0%, #fda085 100%);
+      
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .form-container {
+      background: #ffffffcc;
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background-color: #f3f3f3;
+      color: #333;
+      transition: all 0.3s ease;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #ff8a00;
+      background-color: #fff;
+      outline: none;
+    }
+
+    .form-group label {
+      position: absolute;
+      left: 16px;
+      top: 14px;
+      color: #999;
+      font-size: 16px;
+      pointer-events: none;
+      transition: 0.3s ease;
+      background-color: transparent;
+    }
+
+    .form-group input:focus + label,
+    .form-group input:not(:placeholder-shown) + label,
+    .form-group textarea:focus + label,
+    .form-group textarea:not(:placeholder-shown) + label,
+    .form-group select:focus + label,
+    .form-group select:not([value=""]) + label {
+      top: -10px;
+      left: 12px;
+      background: #ffffffcc;
+      font-size: 13px;
+      color: #ff8a00;
+      padding: 0 4px;
+    }
+
+    .form-group select {
+      appearance: none;
+    }
+
+    .form-group button {
+      width: 100%;
+      background: linear-gradient(to right, #f6d365, #fda085);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .form-group button:hover {
+      background: linear-gradient(to right, #fda085, #f6d365);
+    }
+
+    @media (max-width: 500px) {
+      .form-container {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>cocas student registration</h2>
+    <form>
+      <div class="form-group">
+        <input type="text" id="name" name="name" placeholder=" " required>
+        <label for="name">Full Name</label>
+      </div>
+
+      <div class="form-group">
+        <input type="email" id="email" name="email" placeholder=" " required>
+        <label for="email">Email</label>
+      </div>
+
+      <div class="form-group">
+        <input type="tel" id="phone" name="phone" placeholder=" " pattern="[0-9]{10}" required>
+        <label for="phone">Phone Number</label>
+      </div>
+
+      <div class="form-group">
+        <select id="gender" name="gender" required>
+          <option value="" selected disabled hidden></option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+        <label for="gender">Gender</label>
+      </div>
+
+      <div class="form-group">
+        <input type="date" id="dob" name="dob" placeholder=" " required>
+        <label for="dob">Date of Birth</label>
+      </div>
+
+      <div class="form-group">
+        <textarea id="address" name="address" placeholder=" " required></textarea>
+        <label for="address">Address</label>
+      </div>
+
+      <div class="form-group">
+        <select id="course" name="course" required>
+          <option value="" selected disabled hidden></option>
+          <option>BCA</option>
+          <option>B.Sc</option>
+          <option>B.Com </option>
+         
+          <option>B.Tech</option>
+          <option>BA</option>
+        </select>
+        <label for="course">Course</label>
+      </div>
+
+      <div class="form-group">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

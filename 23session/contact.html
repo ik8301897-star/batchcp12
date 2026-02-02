@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | e-Library</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #eef2f7, #f8faff);
+      color: #333;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(180deg, #2c2f48, #1e2132);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 25px 0;
+      position: fixed;
+      height: 100vh;
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      padding: 12px 30px;
+      text-decoration: none;
+      font-size: 16px;
+      opacity: 0.9;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: rgba(255, 255, 255, 0.15);
+      border-left: 4px solid #4a6cf7;
+      opacity: 1;
+      transform: translateX(3px);
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 260px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: #ffffffcc;
+      backdrop-filter: blur(8px);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .topbar h1 {
+      font-size: 22px;
+      color: #4a6cf7;
+      font-weight: 600;
+    }
+
+    .search-bar {
+      background: #f1f3f9;
+      border-radius: 25px;
+      padding: 8px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .profile img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #4a6cf7;
+      transition: 0.3s;
+    }
+
+    /* Contact Section */
+    .contact-container {
+      padding: 40px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-info {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: 0.3s ease;
+    }
+
+    .contact-info h2 {
+      color: #4a6cf7;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .contact-info p {
+      line-height: 1.8;
+      margin-bottom: 12px;
+      color: #555;
+    }
+
+    .contact-info a {
+      color: #4a6cf7;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .contact-form h2 {
+      color: #4a6cf7;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #4a6cf7;
+      box-shadow: 0 0 5px rgba(74,108,247,0.2);
+    }
+
+    button {
+      background: #4a6cf7;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #3a58d1;
+      transform: scale(1.05);
+    }
+
+    .success-message {
+      color: green;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 70px;
+      }
+      .sidebar h2, .sidebar a span {
+        display: none;
+      }
+      .main-content {
+        margin-left: 70px;
+      }
+      .contact-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>📚 e-Library</h2>
+    <a href="./dashboard.html">🏠 <span>Dashboard</span></a>
+    <a href="./index.html">📖 <span>Books</span></a>
+    <a href="#" class="active">📞 <span>Contact</span></a>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Contact Us</h1>
+      <div class="search-bar">
+        🔍 <input type="text" placeholder="Search..." />
+      </div>
+      <div class="profile">
+        <span>Admin</span>
+        <img src="data:image/png;base64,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" alt="Profile">
+      </div>
+    </div>
+
+    <div class="contact-container">
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>📍 Address: Boring Road patna , India</p>
+        <p>📧 Email: <a href="mailto:info@elibrary.com">info@elibrary.com</a></p>
+        <p>📞 Phone: +91 9708843259</p>
+        <p>🌐 Website: <a href="#">www.elibrary.com</a></p>
+      </div>
+
+      <div class="contact-form">
+        <h2>Send a Message</h2>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+          </div>
+
+          <button type="submit">Send Message</button>
+          <p class="success-message" id="successMsg" style="display:none;">✅ Message sent successfully!</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+   
+    const form = document.getElementById('contactForm');
+    const successMsg = document.getElementById('successMsg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('⚠️ Please fill all fields.');
+        return;
+      }
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        alert('📧 Please enter a valid email.');
+        return;
+      }
+
+      successMsg.style.display = 'block';
+      form.reset();
+
+      setTimeout(() => {
+        successMsg.style.display = 'none';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore About India </title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  body {
+    background-color: #f7f8f8;
+    color: #333;
+    line-height: 1.6;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .navbar .logo { font-size: 24px; font-weight: 700; color: #ff5722; }
+  .navbar ul { display: flex; gap: 25px; list-style: none; }
+  .navbar li { font-weight: 500; position: relative; }
+  .navbar li::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 0;
+    background: #ff5722;
+    transition: width 0.3s;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+  }
+  .navbar li:hover::after { width: 100%; }
+  .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+  .hamburger div { width: 25px; height: 3px; background-color: #333; }
+
+  /* Hero Section */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?fit=crop&w=1950&q=80') no-repeat center center/cover;
+    color: #0e0000;
+  }
+  .hero h1 { font-size: 48px; margin-bottom: 20px; text-shadow: 2px 2px 5px rgba(245, 238, 238, 0.6); }
+  .hero p { font-size: 18px; max-width: 700px; text-shadow: 1px 1px 4px #282e0f(0,0,0,0.5); }
+
+  /* About Section - alternating layout */
+  .about-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+  .about-section img {
+    width: 50%;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+  }
+  .about-section img:hover { transform: scale(1.05); }
+  .about-text { width: 50%; }
+  .about-text h2 { font-size: 36px; margin-bottom: 20px; color:#640707; box-shadow: #4b9c9c; }
+  .about-text p { font-size: 16px; margin-bottom: 15px; color: #282e0f; }
+
+  /* Mission/Feature Cards */
+  .mission {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+  }
+  .card {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px #282e0f(0,0,0,0.15); }
+  .card img { width: 60px; margin-bottom: 15px; }
+  .card h3 { font-size: 20px; margin-bottom: 15px; color: #640707; }
+  .card p { font-size: 14px; color: #282e0f; }
+
+  /* Footer */
+  footer { background-color: #333; color: #fff; text-align: center; padding: 25px 0; margin-top: 50px; }
+
+  /* Responsive */
+  @media(max-width: 992px){ .about-section { flex-direction: column; } .about-section img, .about-text { width: 100%; } }
+  @media(max-width: 768px) {
+    .navbar ul { display: none; flex-direction: column; gap: 20px; background-color: #0e0000; position: absolute; top: 60px; right: 0; width: 200px; padding: 15px; border-radius: 5px; }
+    .navbar ul.active { display: flex; }
+    .hamburger { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">India Explorer</div>
+    <ul>
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./cities.html">Cities</a></li>
+      <li><a href="./culture.html">Culture</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger"><div></div><div></div><div></div></div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>About India Explorer</h1>
+    <p>Discover India’s culture, heritage, and vibrant cities through our expert travel guides and immersive experiences.</p>
+  </section>
+
+  <!-- About Section 1 -->
+  <section class="about-section">
+    <img src="https://images.pexels.com/photos/34113824/pexels-photo-34113824.jpeg" alt="Our Mission">
+    <div class="about-text">
+      <h2>Our Mission</h2>
+      <p>At India Explorer, our mission is to ignite the spirit of adventure and curiosity in every traveler. We aim to guide explorers through the vibrant tapestry of India, showcasing its diverse regions, rich cultures, and exquisite cuisines. Through carefully curated travel guides, insider tips, and immersive experiences, we help travelers discover the authentic soul of India beyond the usual tourist spots.
+
+We strive to connect adventurers with hidden gems, age-old traditions, and iconic landmarks, ensuring that every journey is not just a trip, but a memorable experience that resonates long after the visit. Whether it's wandering through bustling markets, exploring serene landscapes, or savoring local delicacies, India Explorer is dedicated to making every travel experience meaningful, engaging, and unforgettable.
+
+Our commitment is to empower travelers with the knowledge and inspiration they need to travel responsibly, embrace local cultures, and uncover the stories that make India truly unique.</p>
+      <p>We connect explorers with hidden gems, local traditions, and iconic destinations to make every trip memorable.</p>
+    </div>
+  </section>
+
+  <!-- About Section 2 - alternate layout -->
+  <section class="about-section" style="flex-direction: row-reverse;">
+    <img src="https://images.pexels.com/photos/5458388/pexels-photo-5458388.jpeg" alt="Our Values">
+    <div class="about-text">
+      <h2>Our Values</h2>
+      <p>At India Explorer, our values form the foundation of everything we do. We are committed to sustainable tourism, ensuring that every journey encourages travelers to respect the environment, preserve local ecosystems, and minimize their ecological footprint. By promoting local businesses, artisans, and communities, we aim to support India's economy and empower local talent, so that tourism benefits everyone involved.
+
+We are dedicated to creating content that honors India’s rich cultural heritage, presenting traditions, festivals, and regional stories with accuracy, sensitivity, and respect. Our goal is to provide travelers with authentic experiences that go beyond the surface, helping them connect meaningfully with the people, places, and practices they encounter.
+
+Authenticity, reliability, and accessibility guide every decision at India Explorer. We ensure that our travel guides, tips, and recommendations are trustworthy, easy to understand, and accessible to all kinds of travelers, from first-time visitors to seasoned explorers. Through these values, we aspire to foster a community of responsible, informed, and inspired travelers, united by a love for discovering the real India.</p>
+      <p>Authenticity, reliability, and accessibility are the principles guiding everything we do at India Explorer.</p>
+    </div>
+  </section>
+
+  <!-- Mission Cards -->
+  <section class="section" style="padding:80px 20px; background-color:#f9f9f9;">
+  <h2 style="text-align:center; color:#ff5722; margin-bottom:50px; font-size:36px;">What We Offer</h2>
+  <div class="mission" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;">
+    
+    <div class="card" style="background:#fff; border-radius:15px; padding:30px; box-shadow:0 8px 20px rgba(0,0,0,0.1); text-align:center; transition:0.3s;">
+      <img src="https://images.pexels.com/photos/2896474/pexels-photo-2896474.jpeg" alt="Culture Icon" style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:20px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+      <h3 style="color:#ff5722; font-size:22px; margin-bottom:15px;">Discover Culture</h3>
+      <p style="color:#555; font-size:15px; line-height:1.6;">India is a land of incredible diversity and vibrant traditions. At India Explorer, we invite travelers to immerse themselves in the rich cultural heritage of the country, exploring its festivals, art, music, and customs that make every region unique. From the colorful celebrations of Holi and Diwali to traditional folk dances, classical music, and street performances, every experience tells a story of India’s history and identity.</p>
+    </div>
+
+    <div class="card" style="background:#fff; border-radius:15px; padding:30px; box-shadow:0 8px 20px rgba(0,0,0,0.1); text-align:center; transition:0.3s;">
+      <img src="https://images.pexels.com/photos/34140357/pexels-photo-34140357.jpeg" alt="Travel Icon" style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:20px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+      <h3 style="color:#ff5722; font-size:22px; margin-bottom:15px;">Travel Guides</h3>
+      <p style="color:#555; font-size:15px; line-height:1.6;">Discover India like never before with our in-depth travel guides that cover everything from famous landmarks to hidden gems.
+Whether you’re exploring the vibrant streets of Delhi, the serene backwaters of Kerala, or the royal palaces of Rajasthan, our guides help you plan every step of your journey.</p>
+    </div>
+
+    <div class="card" style="background:#fff; border-radius:15px; padding:30px; box-shadow:0 8px 20px rgba(0,0,0,0.1); text-align:center; transition:0.3s;">
+      <img src="https://images.pexels.com/photos/20242195/pexels-photo-20242195.jpeg" alt="Local Icon" style="width:140px; height:140px; object-fit:cover; border-radius:50%; margin-bottom:20px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+      <h3 style="color:#ff5722; font-size:22px; margin-bottom:15px;">Local Experiences</h3>
+      <p style="color:#555; font-size:15px; line-height:1.6;">India through its people, flavors, and traditions.
+Our Local Experiences connect you with communities, artisans, and storytellers who bring each destination to life.</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .mission .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  }
+</style>
+
+
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 India Explorer. All rights reserved.
+  </footer>
+
+  <!-- JS Hamburger -->
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.navbar ul');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

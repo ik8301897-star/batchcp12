@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culture of India – India Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{background:#f7f8f8;color:#333;line-height:1.6;}
+  a{text-decoration:none;color:inherit;}
+
+  /* Navbar */
+  .navbar{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:#fff;
+    position:sticky;top:0;z-index:1000;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+  .navbar .logo{font-size:24px;font-weight:700;color:#ff5722;}
+  .navbar ul{display:flex;gap:25px;list-style:none;}
+  .navbar li{font-weight:500;position:relative;}
+  .navbar li::after{content:'';display:block;height:2px;width:0;background:#ff5722;transition:width 0.3s;
+    position:absolute;bottom:-5px;left:0;}
+  .navbar li:hover::after{width:100%;}
+  .hamburger{display:none;flex-direction:column;cursor:pointer;gap:5px;}
+  .hamburger div{width:25px;height:3px;background-color:#333;}
+
+  /* Hero Section */
+  .hero{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:100px 20px;
+    background:url(https://images.pexels.com/photos/3447328/pexels-photo-3447328.jpeg) no-repeat center/cover;
+    color:#f8f3f3f6;position:relative;
+  }
+  .hero::after{
+    content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.45);z-index:0;
+  }
+  .hero h1, .hero p{z-index:1;position:relative;}
+  .hero h1{font-size:48px;margin-bottom:20px;text-shadow:2px 2px 6px rgba(0,0,0,0.6);}
+  .hero p{font-size:18px;max-width:700px;text-shadow:1px 1px 5px rgba(0,0,0,0.5);}
+
+  /* Section Layout */
+  .section{
+    padding:80px 20px;max-width:1200px;margin:auto;
+  }
+  .section h2{
+    text-align:center;color:#ff5722;margin-bottom:50px;font-size:36px;
+  }
+  .culture-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;
+  }
+  .culture-card{
+    background:#fff;border-radius:10px;overflow:hidden;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .culture-card:hover{transform:translateY(-8px);box-shadow:0 12px 25px rgba(0,0,0,0.2);}
+  .culture-card img{width:100%;height:200px;object-fit:cover;}
+  .culture-content{padding:20px;text-align:center;}
+  .culture-content h3{color:#640707;font-size:22px;margin-bottom:10px;}
+  .culture-content p{color: #282e0f;font-size:15px;}
+  .culture-content a{
+    display:inline-block;margin-top:15px;padding:8px 20px;background:#ff5722;color:#fff;
+    border-radius:5px;font-size:14px;transition:background 0.3s;
+  }
+  .culture-content a:hover{background:#4e157e;}
+
+  /* Footer */
+  footer{background:#333;color:#fff;text-align:center;padding:25px 0;margin-top:60px;}
+
+  /* Responsive */
+  @media(max-width:768px){
+    .navbar ul{display:none;flex-direction:column;gap:20px;background:#111;
+      position:absolute;top:60px;right:0;width:200px;padding:15px;border-radius:5px;}
+    .navbar ul.active{display:flex;}
+    .hamburger{display:flex;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">India Explorer</div>
+  <ul>
+    <li><a href="./index.html">Home</a></li>
+    <li><a href="./about.html">About</a></li>
+    <li><a href="./cities.html">Cities</a></li>
+    <li><a href="./culture.html">Culture</a></li>
+    <li><a href="./contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger"><div></div><div></div><div></div></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Discover India's Rich Culture</h1>
+  <p>Experience the soul of India through its traditions, festivals, art, cuisine, and the spirit of unity in diversity.</p>
+</section>
+
+<!-- Culture Categories -->
+<section class="section">
+  <h2>Highlights of Indian Culture</h2>
+  <div class="culture-grid">
+
+    <div class="culture-card">
+      <img src="https://images.pexels.com/photos/8887290/pexels-photo-8887290.jpeg" alt="Festivals of India">
+      <div class="culture-content">
+        <h3>Festivals of India</h3>
+        <p>India is known for its diverse festivals, including major holidays like Diwali (Festival of Lights), Holi (Festival of Colors), Dussehra/Durga Puja, Eid, and Christmas. The country also celebrates national events like Independence Day and Republic Day, as well as numerous regional, cultural, and religious festivals throughout the year.  
+</p>
+        <a href="https://en.wikipedia.org/wiki/Festival">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="culture-card">
+      <img src="https://images.pexels.com/photos/12210908/pexels-photo-12210908.jpeg" alt="Indian Art & Craft">
+      <div class="culture-content">
+        <h3>Art & Craft</h3>
+        <p>Indian art and crafts encompass a vast diversity of artistic traditions, including paintings like Madhubani and Pattachitra, textile arts like Banarasi silk and Pashmina, and metalworking crafts such as Dhokra. Other forms include wooden toys from Kondapalli, intricate beadwork, decorative pottery, and various types of embroidery, with crafts often being specific to particular regions and states, reflecting their rich cultural heritage.  </p>
+        <a href="https://en.wikipedia.org/wiki/Indian_art">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="culture-card">
+      <img src="https://images.pexels.com/photos/8752654/pexels-photo-8752654.jpeg" alt="Indian Dance & Music">
+      <div class="culture-content">
+        <h3>Dance & Music</h3>
+        <p>Indian music and dance are rich, spiritual art forms deeply intertwined with culture and tradition, encompassing classical and folk genres. Classical dance includes eight recognized styles like Bharatanatyam and Kathak, while the two major musical traditions are Hindustani in the north and Carnatic in the south, each featuring distinct melodic (raga) and rhythmic (tala) systems.  </p>
+        <a href="https://holidaysdna.com/music-dance-culture-india/">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="culture-card">
+      <img src="https://images.pexels.com/photos/941869/pexels-photo-941869.jpeg" alt="Indian Cuisine">
+      <div class="culture-content">
+        <h3>Cuisine</h3>
+        <p>Indian cuisine is incredibly diverse, encompassing a vast range of regional and traditional dishes from the Indian subcontinent, characterized by its unique use of local ingredients, spices, and flavors. Key influences include varied geography, religion, historical events, and cultural traditions, resulting in distinct cuisines like North Indian and South Indian cooking. Popular dishes range from staples like curries, biryani, and various breads to snacks, vegetarian dishes, and sweets.  </p>
+        <a href="https://en.wikipedia.org/wiki/Clothing_in_India">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="culture-card">
+      <img src="https://images.pexels.com/photos/34164972/pexels-photo-34164972.jpeg" alt="Traditional Clothing">
+      <div class="culture-content">
+        <h3>Traditional Clothing</h3>
+        <p>Traditional clothing provides details about a region's cultural heritage, climate, and artistic practices, with examples including Indian garments like the saree and lehenga choli for women, and the kurta and dhoti for men, featuring unique fabrics, weaving techniques, and intricate embroidery that are passed down through generations. Other examples include the Scottish kilt, a pleat-skirt, and the United States' Western wear, such as cowboy hats and flannel shirts.  </p>
+        <a href="https://en.wikipedia.org/wiki/Clothing_in_India">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="culture-card">
+      <img src="https://images.pexels.com/photos/34152666/pexels-photo-34152666.jpeg" alt="Spirituality in India">
+      <div class="culture-content">
+        <h3>Spirituality</h3>
+        <p>Spirituality is the quality of being concerned with the human spirit or soul, often involving a sense of connection to something larger than oneself, a search for meaning and purpose in life, and the pursuit of inner peace and personal growth. While often associated with religion, spirituality can also be a non-religious, personal experience found through various practices like meditation, nature, art, or acts of service, and it aims to provide a sense of purpose, interconnectedness, and a deeper understanding of existence beyond sensory experience.  </p>
+        <a href="https://en.wikipedia.org/wiki/Spirituality">Elucidate furthermore</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 India Explorer. All rights reserved.
+</footer>
+
+<!-- JS -->
+<script>
+  const hamburger=document.querySelector('.hamburger');
+  const navLinks=document.querySelector('.navbar ul');
+  hamburger.addEventListener('click',()=>{navLinks.classList.toggle('active');});
+</script>
+
+</body>
+</html>

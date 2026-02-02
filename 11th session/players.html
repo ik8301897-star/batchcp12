@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Pro - Players</title>
+<style>
+  /* ===== Reset ===== */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif;}
+  body { background:#0b0f0e; color:#fff; }
+
+  /* ===== Navbar ===== */
+  header{
+    position:fixed;top:0;left:0;width:100%;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 50px;background:rgba(0,0,0,0.8);
+    backdrop-filter:blur(12px);z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  header h1{font-size:28px;color:#00e676;letter-spacing:1px;}
+  nav ul{display:flex;list-style:none;gap:25px;}
+  nav ul li a{
+    color:#fff;text-decoration:none;font-weight:500;font-size:16px;position:relative;padding:6px 10px;transition:0.4s;
+  }
+  nav ul li a:hover{color:#00e676;}
+  nav ul li a.active{color:#00e676;font-weight:600;}
+
+  /* ===== Hero ===== */
+  .hero{
+    height:40vh;background:url(https://img.freepik.com/premium-photo/red-ball-hitting-wicket-stumps-with-bat-black-abstract-splash-background-cricket-fever_974629-25146.jpg?w=360) center/cover no-repeat;
+    display:flex;justify-content:center;align-items:center;text-align:center;position:relative;margin-top:70px;
+  }
+  .hero::after{
+    content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);
+  }
+  .hero-content{position:relative;z-index:1;}
+  .hero-content h2{font-size:48px;color:#00e676;}
+
+  /* ===== Players Section ===== */
+  section{padding:80px 10%;}
+  section h2{font-size:34px;margin-bottom:40px;color:#00e676;text-align:center;}
+
+  .players-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+  }
+  .player-card{
+    background: rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:15px;
+    overflow:hidden;
+    transition:all 0.4s ease;
+    text-align:center;
+    padding-bottom:20px;
+  }
+  .player-card img{
+    width:100%;height:250px;object-fit:cover;border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .player-card h3{color:#00e676;margin:15px 0 5px;font-size:20px;}
+  .player-card p{color:#ccc;font-size:14px;line-height:1.5;margin:5px 10px;}
+  .player-role{display:inline-block;margin-top:5px;font-size:14px;color:#fff;background: rgba(0,230,118,0.2);padding:5px 10px;border-radius:12px;}
+
+  .player-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 25px rgba(0,230,118,0.6);
+    border-color:#00e676;
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    background:#000;text-align:center;padding:25px;font-size:14px;
+    border-top:1px solid rgba(255,255,255,0.2);
+  }
+
+  /* ===== Responsive ===== */
+  @media(max-width:768px){
+    nav ul{flex-direction:column;gap:15px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>Cricket Pro</h1>
+    <nav>
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./news.html">News</a></li>
+        <li><a href="./matches.html">Matches</a></li>
+        <li><a href="./players.html" class="active">Players</a></li>
+        
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Our Star Players</h2>
+    </div>
+  </section>
+
+  <!-- Players Section -->
+  <section>
+    <h2>Meet the Cricketers</h2>
+    <div class="players-container">
+      <div class="player-card">
+        <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ2howwv6hoTQuI4znPUXZUZIVoHSoAQY_mAhj3ivV3L1P4AIAIStk6jV6cTfoIr95-IpnffGHMAMwEyAprphow958wW6HmGTqE4A3keQ" alt="Sachin Tendulkar">
+        <h3>Sachin Tendulkar</h3>
+        <p>Sachin Ramesh Tendulkar (/ˌsʌtʃɪn tɛnˈduːlkər/ ⓘ; Marathi: [sətɕin t̪eɳɖulkəɾ]; born 24 April 1973) is an Indian former international cricketer who captained the Indian national team. Often dubbed the "God of Cricket" in India, he is widely regarded as one of the greatest cricketers of all time as well as one of the greatest batsmen of all time.[5] He holds several world records, including being the all-time highest run-scorer in cricket,[6] receiving the most player of the match awards in international cricket,[7] and being the only batsman to score 100 international centuries.[8] Tendulkar was a Member of Parliament, Rajya Sabha by presidential nomination from 2012 to 2018.[9][10]
+
+Tendulkar took up cricket at the age of eleven, made his Test match debut on 15 November 1989 against Pakistan in Karachi at the age of sixteen, and went on to represent Mumbai domestically and India internationally for over 24 years.[11] In 2002, halfway through his career, Wisden ranked him the second-greatest Test batsman of all time, behind Don Bradman, and the second-greatest ODI batsman of all time, behind Viv Richards.[12] The same year, Tendulkar was a part of the team that was one of the joint-winners of the 2002 ICC Champions Trophy. Later in his career, Tendulkar was part of the Indian team that won the 2011 Cricket World Cup, his first win in six World Cup appearances for India.[13] He had previously been named "Player of the Tournament" at the 2003 World Cup.
+
+Tendulkar has received several awards from the government of India: the Arjuna Award (1994), the Khel Ratna Award (1997), the Padma Shri (1998), and the Padma Vibhushan (2008).[14][15] After Tendulkar played his last match in November 2013, the Prime Minister's Office announced the decision to award him the Bharat Ratna, India's highest civilian award.[16][17] He was the first sportsperson to receive the award and, as of 2024, is the youngest recipient.[18][19][20]Having retired from ODI cricket in 2012,[21][22] he retired from all forms of cricket in November 2013 after playing his 200th Test match.[23] Tendulkar played 664 international cricket matches in total, scoring 34,357 runs.[24] In 2013, Tendulkar was included in an all-time Test World XI to mark the 150th anniversary of Wisden Cricketers' Almanack, and he was one of only two specialist batsmen of the post–World War II era, along with Viv Richards, to get featured in the team.[25]
+
+Tendulkar is regarded as a symbol of national pride in India for his achievements. In 2010, Time included Tendulkar in its annual list of the most influential people in the world.[26] Tendulkar was awarded the Sir Garfield Sobers Trophy for cricketer of the year at the 2010 International Cricket Council (ICC) Awards.[27] In 2019, he was inducted into the ICC Cricket Hall of Fame.[28]</p>
+        <span class="player-role">Batsman</span>
+      </div>
+      <div class="player-card">
+        <img src="https://w0.peakpx.com/wallpaper/674/274/HD-wallpaper-ms-dhoni-hitting-six-ms-dhoni-hitting-six-blue-jersey-indian-mahi-cricketer.jpg" alt="MS Dhoni">
+        <h3>MS Dhoni</h3>
+        <p>Mahendra Singh Dhoni ([məˈɦeːnd̪ɾə ˈsɪŋɡʱ ˈd̪ʱoːniː] ⓘ; born 7 July 1981) is an Indian professional cricketer who plays as a right-handed batter and a wicket-keeper. Widely regarded as one of the most prolific wicket-keeper batsmen and captains, he represented the Indian cricket team and was the captain of the side in limited overs formats from 2007 to 2017 and in test cricket from 2008 to 2014. Dhoni has captained the most international matches and is the most successful Indian captain. He has led India to victory in the 2007 ICC World Twenty20, the 2011 Cricket World Cup, and the 2013 ICC Champions Trophy, being the only captain to win three different limited overs ICC tournaments. He also led the teams that won the Asia Cup in 2010 and 2016, and he was a member of the title winning squad in 2018.
+
+Born in Ranchi, Dhoni made his first class debut for Bihar in 1999. He made his debut for the Indian cricket team on 23 December 2004 in an ODI against Bangladesh and played his first test a year later against Sri Lanka. In 2007, he became the captain of the ODI side before taking over in all formats by 2008. Dhoni retired from test cricket in 2014 but continued playing in limited overs cricket till 2019. He has scored 17,266 runs in international cricket including 10,000 plus runs at an average of more than 50 in ODIs.
+
+In the Indian Premier League (IPL), Dhoni plays for Chennai Super Kings (CSK), leading them to the final on ten occasions and winning it five times (2010, 2011, 2018, 2021 and 2023 ) jointly sharing this title with Rohit Sharma . He has also led CSK to two Champions League T20 titles in 2010 and 2014. Dhoni is among the few batsmen to have scored more than five thousand runs in the IPL, as well as being the first wicket-keeper to do so.
+
+In 2008, Dhoni was awarded India's highest sport honour Major Dhyan Chand Khel Ratna Award by Government of India. He received the fourth highest civilian award Padma Shri in 2009 and third highest civilian award Padma Bhushan in 2018. Dhoni holds an honorary rank of Lieutenant colonel in the Parachute Regiment of the Indian Territorial Army which was presented to him by the Indian Army in 2011. In June 2025, he was inducted into ICC Cricket Hall of Fame..</p>
+        <span class="player-role">Wicket-Keeper / Captain</span>
+      </div>
+      <div class="player-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG276J99WMZdlsHfn17ZukWcAHXgSATWaU_Q&s" alt="Virat Kohli">
+        <h3>Virat Kohli</h3>
+        <p>Virat Kohli (Hindi pronunciation: [ʋɪˈɾaːʈᵊ ˈkoːɦᵊliː] ⓘ, born 5 November 1988) is an Indian international cricketer and the former captain of the Indian national cricket team. He is a right-handed batsman and an occasional medium-pace bowler. He currently represents Royal Challengers Bengaluru in the IPL and Delhi in domestic cricket. Kohli is widely regarded as one of the greatest limited overs batters of all time.[3] He also holds the record for scoring the most centuries in ODI cricket and stands second in the list of most international centuries scored, and is highest run-scorer in the IPL. Kohli was a member of the Indian team that won the 2011 Cricket World Cup, 2013 ICC Champions Trophy, 2024 T20 World Cup and 2025 Champions Trophy. Further captained India to win the ICC Test mace three consecutive times in 2017, 2018, and 2019.
+
+In 2013, Kohli was ranked number one in the ICC rankings for ODI batsmen. In 2015, he achieved the summit of T20I rankings. In 2020, the International Cricket Council named him the male cricketer of the decade.
+
+Kohli has received many accolades for his performances in cricket. He won the ICC ODI Player of the Year award four times in 2012, 2017, 2018, and 2023. He also won the Sir Garfield Sobers Trophy, given to the ICC Cricketer of the Year, on two occasions, in 2017 and 2018 respectively. In 2018, he became the first player to win both ICC ODI and Test Player of the Year awards in the same year. Also, he was named the Wisden Leading Cricketer in the World for three consecutive years, from 2016 to 2018. At the national level, Kohli was honoured with the Arjuna Award in 2013, the Padma Shri in 2017, and India's highest sporting honour, the Khel Ratna award, in 2018.
+
+In 2018, Time magazine included him on its list of the 100 most influential people in the world. Kohli has been deemed one of the most commercially viable athletes, with estimated earnings of ₹634 crore (US$75 million) in the year 2022..</p>
+        <span class="player-role">Batsman</span>
+      </div>
+      <div class="player-card">
+        <img src="https://images.news18.com/ibnlive/uploads/2024/07/jasprit-bumrah-bowling-ap-1-2024-07-9b4a2538abf819e024735305fa04c96f.jpg" alt="Jasprit Bumrah">
+        <h3>Jasprit Bumrah</h3>
+        <p>Jasprit Jasbirsingh Bumrah (Punjabi: [dʒəsˈpɾiːt̪ bʊmˈɾaː]; born 6 December 1993) is an Indian cricketer who plays for the India national team in all formats of the game and has captained India in Tests and T20Is. He is widely regarded as one of the world's best active all-format pace bowlers, and one of the best fast bowlers ever. Bumrah plays for Gujarat in domestic cricket and for Mumbai Indians in the Indian Premier League. He is the first bowler to have achieved the number one ranking in the ICC men's player rankings in all three formats of the game. [4][5][6][7][8]
+
+Among Indian fast bowlers, he took 200 wickets in the fewest matches and reached 100 wickets in ODI cricket in the second-shortest time, in terms of matches played. He was a crucial member of the Indian team that won the 2024 T20 World Cup, where he was named the Player of the Tournament for taking 15 wickets with an average economy of 4.17.
+
+Bumrah made his domestic debut in 2012–13 Syed Mushtaq Ali Trophy and also helped his side clinch its maiden title victory. His first-class debut came against Vidarbha, during the 2013–14 season of the Ranji Trophy. Bumrah was signed by the Mumbai Indians for the 2013 season of IPL. Since then, he has played for MI, contributing to the team's title wins five times. He is the highest wicket-taker for MI, with 181 wickets in 142 matches.
+
+Bumrah made his international debut in January 2016 during India's tour of Australia, where he emerged as the highest wicket-taker of the T20 series. In 2016, he was the highest wicket-taker in a calendar year in T20I cricket, with 28 wickets. He made his Test debut in 2018 against South Africa. Since December 2023, he has served as the vice-captain of the Indian team in Test cricket and has also captained the team thrice in the absence of regular skipper Rohit Sharma. He was named in the ICC Men's Test Team of the Year in 2018 and 2024, in the ICC Men's ODI Team of the Year in 2017 and 2018, and in the ICC Men's T20I Team of the Year in 2024. Additionally, he was named in the ICC Men's T20I Team of the Decade for 2011–2020. Bumrah was awarded the Polly Umrigar Award by the BCCI thrice, in 2018–19, 2021–22 and 2023–24. He was also named in the Wisden Cricketers of the Year in 2022.
+
+Notably, Bumrah achieved a milestone in 2024 by surpassing Ravichandran Ashwin's highest ICC Test bowling rating for an Indian bowler. Bumrah concluded the year as the leading wicket-taker in Test cricket, with 71 wickets, and reached a career-high rating of 908 points, placing him joint-16th on the all-time list. His performances, including a nine-wicket haul in the Melbourne Test in December 2024, secured his position as the top-ranked bowler in the ICC Men's Test Rankings,[9][10] and was awarded the Sir Garfield Sobers Trophy and the ICC Men's Test Cricketer of the Year in the 2024 ICC Awards.[11].</p>
+        <span class="player-role">Bowler</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Cricket Pro. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

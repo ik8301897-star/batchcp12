@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGMI Hub - About</title>
+  <style>
+    /* ===== Reset ===== */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Poppins',sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden;}
+
+    /* ===== Navbar ===== */
+    header{
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(15,15,15,0.7);
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 10%;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      animation:slideDown 1s ease;
+    }
+    .logo{
+      font-size:28px;font-weight:700;color:#f9a825;text-transform:uppercase;
+      text-shadow:0 0 15px rgba(249,168,37,0.7);
+      animation:glow 2s infinite alternate;
+    }
+    nav ul{list-style:none;display:flex;gap:30px;}
+    nav ul li a{
+      color:#fff;text-decoration:none;position:relative;font-weight:500;
+      transition:color 0.3s ease;
+    }
+    nav ul li a::after{
+      content:'';position:absolute;left:0;bottom:-5px;width:0;height:3px;
+      background:#f9a825;box-shadow:0 0 10px #f9a825,0 0 20px #f9a825;
+      transition:width 0.3s ease;
+    }
+    nav ul li a:hover{color:#f9a825;text-shadow:0 0 8px #f9a825;}
+    nav ul li a:hover::after{width:100%;}
+    nav ul li a.active{color:#f9a825;}
+
+    /* ===== Hero ===== */
+    .hero{
+      height:65vh;display:flex;justify-content:center;align-items:center;
+      background:url(https://wallpapers.com/images/high/bgmi-hiding-behind-crate-jg1u84l28ze54ls1.webp) no-repeat center/cover;
+      position:relative;text-align:center;overflow:hidden;
+    }
+    .hero::after{
+      content:'';position:absolute;inset:0;background:rgba(0,0,0,0.6);
+    }
+    .hero-content{
+      position:relative;z-index:1;max-width:800px;
+      animation:fadeUp 1.5s ease;
+    }
+    .hero h1{
+      font-size:50px;color:#f9a825;text-shadow:0 0 20px #000;
+      animation:zoomIn 2s ease;
+    }
+    .hero p{
+      margin-top:15px;font-size:20px;color:#ddd;
+      animation:fadeIn 3s ease;
+    }
+    .next-btn{
+      position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+      background:transparent;border:2px solid #f9a825;color:#f9a825;
+      padding:10px 25px;border-radius:30px;cursor:pointer;
+      font-size:16px;transition:0.3s;z-index:2;
+      animation:bounce 2s infinite;
+    }
+    .next-btn:hover{
+      background:#f9a825;color:#000;box-shadow:0 0 15px #f9a825;
+    }
+
+    /* ===== Sections ===== */
+    section{padding:70px 10%;text-align:center;}
+    section h2{
+      font-size:36px;margin-bottom:20px;color:#ca8311;position:relative;
+      transition:0.3s;animation:fadeUp 1.2s ease;
+    }
+    section h2::after{
+      content:'';display:block;width:80px;height:3px;margin:10px auto;
+      background:#f9a825;box-shadow:0 0 8px #f9a825;
+    }
+    section h2:hover{
+      letter-spacing:2px;
+      text-shadow:0 0 15px #f9a825;
+    }
+
+    /* ===== About Content ===== */
+    .about-content{
+      display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px;
+    }
+    .about-content img{
+      width:100%;border-radius:15px;
+      box-shadow:0 5px 20px rgba(249,168,37,0.5);
+      transition:0.3s;transform:translateX(-50px);opacity:0;
+    }
+    .about-content img.show{transform:translateX(0);opacity:1;transition:0.8s;}
+    .about-text{transform:translateX(50px);opacity:0;}
+    .about-text.show{transform:translateX(0);opacity:1;transition:0.8s;}
+    .about-text h3{
+      color:#f9a825;margin-bottom:15px;font-size:28px;
+    }
+    .about-text p{color:#bbb;line-height:1.8;font-size:16px;}
+
+    /* ===== Footer ===== */
+    footer{
+      background:#111;padding:25px;text-align:center;color:#aaa;
+      border-top:1px solid #333;margin-top:60px;
+      transition:0.3s;
+    }
+    footer:hover{color:#fff;text-shadow:0 0 10px #f9a825;}
+
+    /* ===== Responsive Navbar ===== */
+    .menu-toggle{display:none;flex-direction:column;cursor:pointer;}
+    .menu-toggle span{
+      background:#fff;height:3px;width:25px;margin:4px 0;border-radius:2px;
+    }
+    @media(max-width:768px){
+      nav ul{
+        position:absolute;top:70px;right:-100%;
+        flex-direction:column;background:#111;width:220px;
+        padding:20px;text-align:left;transition:0.3s;
+      }
+      nav ul li{margin:10px 0;}
+      nav ul.show{right:0;}
+      .menu-toggle{display:flex;}
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(40px);}100%{opacity:1;transform:translateY(0);}}
+    @keyframes fadeIn{0%{opacity:0;}100%{opacity:1;}}
+    @keyframes zoomIn{0%{transform:scale(0.6);opacity:0;}100%{transform:scale(1);opacity:1;}}
+    @keyframes slideDown{0%{transform:translateY(-100%);}100%{transform:translateY(0);}}
+    @keyframes glow{from{text-shadow:0 0 10px #f9a825;}to{text-shadow:0 0 25px #f9a825,0 0 50px #f9a825;}}
+    @keyframes bounce{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,-10px);}}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">BGMI Hub</div>
+    <nav>
+      <ul id="menuList">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./about.html" class="active">About</a></li>
+        <li><a href="./service.html">Services</a></li>
+        
+        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="./login.html">Login</a></li>
+      </ul>
+    </nav>
+    <!-- Hamburger Button -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>About BGMI Hub</h1>
+      <p>Learn About Our Journey in the BGMI Gaming World</p>
+    </div>
+    <button class="next-btn" onclick="scrollNext()">▼ Next</button>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>Who We Are</h2>
+    <div class="about-content">
+      <img src="https://4kwallpapers.com/images/walls/thumbs/19786.jpg" alt="BGMI Team" class="fade-element">
+      <div class="about-text fade-element">
+        <h3>Our Mission</h3>
+        <p>BGMI Hub is a dedicated platform for gamers and enthusiasts. We provide the latest news, esports updates, and community activities to ensure every BGMI player stays ahead of the game. Our goal is to build a thriving community where every gamer can grow, compete, and enjoy BGMI to its fullest.</p>
+        <p>Founded in 2025, BGMI Hub has become a trusted source for everything related to Battlegrounds Mobile India, combining professionalism with a passion for gaming.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MY BGMI HUB | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById("menuList").classList.toggle("show");
+    }
+
+    // Smooth scroll to next
+    function scrollNext(){
+      document.getElementById("about").scrollIntoView({behavior:"smooth"});
+    }
+
+    // Scroll animations
+    const fadeElements=document.querySelectorAll(".fade-element");
+    window.addEventListener("scroll",()=>{
+      fadeElements.forEach(el=>{
+        const pos=el.getBoundingClientRect().top;
+        if(pos<window.innerHeight-100){
+          el.classList.add("show");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

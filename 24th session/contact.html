@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPS - Contact</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+  body{background:#f5f7fa;}
+  header{background:#003b8e;color:white;text-align:center;padding:15px;}
+  nav a{color:white;margin:0 14px;text-decoration:none;}
+  nav a:hover::after,nav a.active::after{content:"";position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:#ffd700;}
+  section{padding:60px 10%;background:#fff;margin:40px auto;border-radius:12px;text-align:center;}
+  form{width:60%;margin:auto;text-align:left;}
+  label{display:block;margin:10px 0 5px;}
+  input,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;}
+  button{margin-top:15px;background:#004aad;color:white;padding:10px 25px;border:none;border-radius:8px;cursor:pointer;}
+  button:hover{background:#007bff;}
+  footer{background:#003b8e;color:white;text-align:center;padding:12px;margin-top:30px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Delhi Public School</h1>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./student.html">Students</a>
+    <a href="./teacher.html">Teachers</a>
+    <a href="./result.html">Results</a>
+    <a href="./contact.html" class="active">Contact</a>
+  </nav>
+</header>
+<section>
+  <h2>Contact Us</h2>
+  <form id="contactForm">
+    <label>Name</label>
+    <input type="text" id="name" required>
+    <label>Email</label>
+    <input type="email" id="email" required>
+    <label>Message</label>
+    <textarea id="message" rows="4" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+<footer>© 2025 Delhi Public School</footer>
+<script>
+  document.getElementById("contactForm").addEventListener("submit",(e)=>{
+    e.preventDefault();
+    alert("Thank you, "+document.getElementById("name").value+"! Your message has been sent.");
+  });
+</script>
+</body>
+</html>

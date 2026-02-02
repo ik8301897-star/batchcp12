@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | My Company</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: #004080;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 15px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 6px 12px;
+      transition: 0.3s ease;
+    }
+
+    nav ul li a.active,
+    nav ul li a:hover {
+      background: white;
+      color: #004080;
+      border-radius: 5px;
+    }
+
+    /* Hero */
+    .hero {
+      background: url(data:image/jpeg;base64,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) no-repeat center center/cover;
+      padding: 100px 30px;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .hero h2 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .contact-form {
+      flex: 1 1 500px;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .contact-form h3 {
+      margin-bottom: 20px;
+      color: #004080;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1em;
+    }
+
+    .contact-form button {
+      background: #004080;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1em;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background: #003060;
+    }
+
+    .contact-details {
+      flex: 1 1 300px;
+    }
+
+    .contact-details h3 {
+      color: #004080;
+      margin-bottom: 15px;
+    }
+
+    .contact-details p {
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 50px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2em;
+      }
+
+      .hero p {
+        font-size: 1em;
+      }
+
+      .contact-section {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Logo" />
+      <h1>My Company</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="active" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Contact Us</h2>
+      <p>Have questions or a project in mind? We'd love to hear from you.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <main class="contact-section">
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <h3>Send us a message</h3>
+      <form action="#" method="post">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="Your message here..." required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-details">
+      <h3>Get in Touch</h3>
+      <p><strong>Email:</strong> contact@mycompany.com</p>
+      <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+      <p><strong>Address:</strong> 123 Main Street, Suite 100<br>City, Country 12345</p>
+      <p><strong>Hours:</strong><br>Mon – Fri: 9:00 AM – 6:00 PM</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 My Company. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

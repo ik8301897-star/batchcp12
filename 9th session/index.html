@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreeFire Hub - Home</title>
+<style>
+  /* Reset */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Arial', sans-serif; background:#0d0d0d; color:#fff; line-height:1.6; }
+  a { text-decoration:none; color:#ff4747; transition:0.3s; }
+  a:hover { color:#fff; }
+  ul { list-style:none; }
+
+  /* Header */
+  header { 
+    background:#1a1a1a; 
+    padding:15px 30px; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    flex-wrap:wrap; 
+    position:sticky; 
+    top:0; 
+    z-index:100; 
+    box-shadow:0 2px 5px rgba(0,0,0,0.5);
+  }
+  header h1 { font-size:28px; color:#ffea00; text-transform:uppercase; letter-spacing:2px; }
+  nav ul { display:flex; gap:20px; flex-wrap:wrap; }
+  nav ul li a { font-weight:bold; position:relative; }
+  nav ul li a::after {
+    content:""; position:absolute; bottom:-5px; left:0; width:0%; height:2px; background:#ff4747; transition:0.3s;
+  }
+  nav ul li a:hover::after { width:100%; }
+
+  /* Hero */
+  .hero {
+    height:90vh;
+    background:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbR8Tm-eBrBJf0taLwe9Y57mQUJyK1B-V4Ug&s) no-repeat center/cover;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:0 15px;
+  }
+  .hero::after {
+    content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6);
+  }
+  .hero-content {
+    position:relative; z-index:1; max-width:700px;
+    animation: fadeIn 1.5s ease-out;
+  }
+  .hero h2 { font-size:48px; color:#ffea00; margin-bottom:20px; text-shadow:0px 0px 10px #000; }
+  .hero p { font-size:18px; margin-bottom:30px; }
+  .btn {
+    display:inline-block; padding:12px 25px; border:none; border-radius:30px;
+    background:#ff4747; color:#fff; font-weight:bold; cursor:pointer;
+    transition:0.3s; box-shadow:0px 0px 15px rgba(255,71,71,0.6);
+  }
+  .btn:hover { background:#ffea00; color:#000; box-shadow:0px 0px 20px #ffea00; }
+
+  /* Features Section */
+  .features { 
+    display:grid; 
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+    gap:20px; 
+    padding:50px 30px; 
+  }
+  .card {
+    background:#1a1a1a; padding:25px; border-radius:15px; text-align:center;
+    transition:0.3s; box-shadow:0px 0px 10px rgba(0,0,0,0.5);
+  }
+  .card:hover { transform:translateY(-10px); box-shadow:0px 0px 20px #ff4747; }
+  .card h3 { color:#ffea00; margin-bottom:10px; }
+  .card p { font-size:14px; }
+
+  /* Footer */
+  footer { 
+    background:#111; text-align:center; padding:20px; font-size:14px; color:#777; margin-top:30px; 
+  }
+  footer a { margin:0 10px; color:#ff4747; }
+  footer a:hover { color:#ffea00; }
+
+  /* Animations */
+  @keyframes fadeIn {
+    0% { opacity:0; transform:translateY(20px); }
+    100% { opacity:1; transform:translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width:1024px) {
+    header { padding:15px 20px; }
+    nav ul { gap:15px; }
+  }
+
+  @media (max-width:768px) {
+    .hero h2 { font-size:36px; }
+    .hero p { font-size:16px; }
+    nav ul { flex-direction:column; align-items:flex-start; gap:10px; margin-top:10px; }
+  }
+
+  @media (max-width:480px) {
+    header h1 { font-size:22px; }
+    .hero h2 { font-size:26px; }
+    .hero p { font-size:14px; }
+    .btn { padding:10px 20px; font-size:14px; }
+    .features { padding:30px 15px; gap:15px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <h1>FreeFire Hub</h1>
+  <nav>
+    <ul>
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./service.html">Services</a></li>
+      <li><a href="./tounament.html">Tournaments</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Welcome to FreeFire Hub</h2>
+    <p>Your #1 Destination for Free Fire News, Updates, and Tournaments!</p>
+    <a href="#" class="btn">Join Now</a>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="card">
+    <h3>Latest Updates</h3>
+    <p>Stay updated with the newest Free Fire patches, characters, and features.</p>
+  </div>
+  <div class="card">
+    <h3>Pro Tips</h3>
+    <p>Learn strategies, tips, and tricks from the best Free Fire players.</p>
+  </div>
+  <div class="card">
+    <h3>Tournaments</h3>
+    <p>Join competitive events and showcase your skills on the battleground.</p>
+  </div>
+  <div class="card">
+    <h3>Community</h3>
+    <p>Connect with other Free Fire lovers and grow your squad together.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 FreeFire Hub | All Rights Reserved</p>
+  <p>
+    <a href="#">Facebook</a> | 
+    <a href="#">Instagram</a> | 
+    <a href="#">YouTube</a>
+  </p>
+</footer>
+
+</body>
+</html>

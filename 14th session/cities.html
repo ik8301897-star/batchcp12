@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cities of India – India Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{background:#f7f8f8;color:#333;line-height:1.6;}
+  a{text-decoration:none;color:inherit;}
+
+  /* Navbar */
+  .navbar{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+  .navbar .logo{font-size:24px;font-weight:700;color:#ff5722;}
+  .navbar ul{display:flex;gap:25px;list-style:none;}
+  .navbar li{font-weight:500;position:relative;}
+  .navbar li::after{content:'';display:block;height:2px;width:0;background:#ff5722;transition:width 0.3s;position:absolute;bottom:-5px;left:0;}
+  .navbar li:hover::after{width:100%;}
+  .hamburger{display:none;flex-direction:column;cursor:pointer;gap:5px;}
+  .hamburger div{width:25px;height:3px;background-color:#333;}
+
+  /* Hero */
+  .hero{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:100px 20px;
+    background:url('https://images.pexels.com/photos/2033343/pexels-photo-2033343.jpeg?auto=compress&cs=tinysrgb&w=1950') no-repeat center/cover;
+    color:#070000;
+  }
+  .hero h1{font-size:48px;margin-bottom:20px;text-shadow:2px 2px 6px rgba(0,0,0,0.5);}
+  .hero p{font-size:18px;max-width:700px;text-shadow:1px 1px 5px rgba(0,0,0,0.6);}
+
+  /* Cities Grid */
+  .cities-section{
+    padding:80px 20px;max-width:1200px;margin:auto;
+  }
+  .cities-section h2{
+    text-align:center;color:#ff5722;margin-bottom:50px;font-size:36px;
+  }
+  .cities-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;
+  }
+  .city-card{
+    background:#fff;border-radius:10px;overflow:hidden;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .city-card:hover{transform:translateY(-8px);box-shadow:0 12px 25px rgba(0,0,0,0.2);}
+  .city-card img{
+    width:100%;height:200px;object-fit:cover;
+  }
+  .city-content{
+    padding:20px;text-align:center;
+  }
+  .city-content h3{
+    color:#640707;font-size:22px;margin-bottom:10px;
+  }
+  .city-content p{
+    color:#282e0f;font-size:15px;line-height:1.6;
+  }
+  .city-content a{
+    display:inline-block;margin-top:15px;padding:8px 20px;background:#ff5722;color:#fff;
+    border-radius:5px;font-size:14px;transition:background 0.3s;
+  }
+  .city-content a:hover{background:#4e157e;}
+
+  /* Footer */
+  footer{background:#333;color:#fff;text-align:center;padding:25px 0;margin-top:60px;}
+
+  /* Responsive */
+  @media(max-width:768px){
+    .navbar ul{display:none;flex-direction:column;gap:20px;background:#111;position:absolute;top:60px;right:0;width:200px;padding:15px;border-radius:5px;}
+    .navbar ul.active{display:flex;}
+    .hamburger{display:flex;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">India Explorer</div>
+  <ul>
+    <li><a href="./index.html">Home</a></li>
+    <li><a href="./about.html">About</a></li>
+    <li><a href="./cities.html">Cities</a></li>
+    <li><a href="./culture.html">Culture</a></li>
+    <li><a href="./contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger"><div></div><div></div><div></div></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Explore India's Cities</h1>
+  <p>Discover the charm, heritage, and modern spirit of India’s most fascinating cities — from royal palaces to coastal escapes.</p>
+</section>
+
+<!-- Cities Grid -->
+<section class="cities-section">
+  <h2>Popular Cities to Explore</h2>
+  <div class="cities-grid">
+    
+    <div class="city-card">
+      <img src="https://images.pexels.com/photos/19693365/pexels-photo-19693365.jpeg" alt="Delhi">
+      <div class="city-content">
+        <h3>Delhi</h3>
+        <p>To explore Delhi, consider visiting its iconic landmarks, including the historic Red Fort, the majestic Humayun's Tomb, the peaceful Lotus Temple, and the bustling Chandni Chowk market. Other must-see attractions are the Swaminarayan Akshardham, the Gurudwara Bangla Sahib, and India Gate. For a taste of local life and culture, explore Lodi Garden, visit Dilli Haat for crafts and food, and discover the food stalls at Paranthe Wali Gali in Chandni Chowk.  </p>
+        <a href="https://en.wikipedia.org/wiki/Delhi">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="city-card">
+      <img src="https://images.pexels.com/photos/3581369/pexels-photo-3581369.jpeg" alt="Jaipur">
+      <div class="city-content">
+        <h3>Jaipur</h3>
+        <p>Jaipur, the capital of Rajasthan and the "Pink City," offers a blend of historical grandeur and urban vibrancy with attractions like the iconic Amber Fort, the wind-catching Hawa Mahal, and the astronomical Jantar Mantar. Founded in 1727, it's one of India's first planned cities, known for its colorful palaces, unique architecture, and lively markets offering traditional handicrafts and jewelry.  </p>
+        <a href="https://en.wikipedia.org/wiki/Jaipur">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="city-card">
+      <img src="https://images.pexels.com/photos/15528027/pexels-photo-15528027.jpeg" alt="Mumbai">
+      <div class="city-content">
+        <h3>Mumbai</h3>
+        <p>To explore Mumbai, India's vibrant capital, experience iconic landmarks like the Gateway of India and Marine Drive, delve into Bollywood culture with a Bollywood tour, visit historical sites such as the Kanheri Caves and Mani Bhavan, and indulge in diverse culinary delights at places like Juhu Beach. The city offers diverse shopping from traditional markets to modern malls, a bustling nightlife, and a unique blend of cultures and activities.  </p>
+        <a href="https://en.wikipedia.org/wiki/Mumbai">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="city-card">
+      <img src="https://images.pexels.com/photos/33638429/pexels-photo-33638429.jpeg" alt="Kolkata">
+      <div class="city-content">
+        <h3>Kolkata</h3>
+        <p>Kolkata is India's cultural capital, a city where past and present blend, located on the Hooghly River. Key attractions include the iconic Victoria Memorial, the bustling Indian Museum, the spiritual Dakshineswar Kali Temple, the historic Howrah Bridge, and the vast urban park, Kolkata Eco Park. Visitors can experience vibrant street life, explore colonial architecture in BBD Bagh, delve into literary history at Rabindra Bharati Museum, and enjoy delicious local cuisine.</p>
+        <a href="https://en.wikipedia.org/wiki/Kolkata">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="city-card">
+      <img src="https://images.pexels.com/photos/34114802/pexels-photo-34114802.jpeg" alt="Goa">
+      <div class="city-content">
+        <h3>Goa</h3>
+        <p>To explore Goa, consider visiting its popular attractions such as Baga Beach, Fort Aguada, and the Basilica of Bom Jesus for a mix of nightlife, history, and stunning views. You can experience the vibrant atmosphere of North Goa's beaches, markets, and clubs, or find tranquility at the luxurious resorts and peaceful beaches of South Goa. Waterfalls like Dudhsagar and Arvalem offer natural beauty, while the colorful Fontainhas neighborhood provides a taste of Goan heritage and architecture.  </p>
+        <a href="https://en.wikipedia.org/wiki/Goa">Elucidate furthermore</a>
+      </div>
+    </div>
+
+    <div class="city-card">
+      <img src="https://images.pexels.com/photos/8112519/pexels-photo-8112519.jpeg" alt="Varanasi">
+      <div class="city-content">
+        <h3>Varanasi</h3>
+        <p>To explore Varanasi, you should witness a Ganga Aarti ceremony, take a sunrise boat ride on the Ganges River, visit the ancient Kashi Vishwanath Temple, stroll through the bustling ghats, and explore the historical significance of the nearby Sarnath, a Buddhist pilgrimage site. Also, immerse yourself in the city's vibrant culture by experiencing its Banarasi silk traditions and tasting its local flavors.  </p>
+        <a href="https://en.wikipedia.org/wiki/Varanasi">Elucidate furthermore</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 India Explorer. All rights reserved.
+</footer>
+
+<!-- JS Hamburger -->
+<script>
+  const hamburger=document.querySelector('.hamburger');
+  const navLinks=document.querySelector('.navbar ul');
+  hamburger.addEventListener('click',()=>{navLinks.classList.toggle('active');});
+</script>
+
+</body>
+</html> 

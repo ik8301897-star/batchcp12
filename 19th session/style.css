@@ -1,0 +1,115 @@
+.input, button {
+    width: 100%;
+    height: 40px;
+    position: relative;
+    padding: 10px;
+    border: 0.1px solid ; 
+}
+
+button {
+    background-color: blueviolet;
+    border: none;
+}
+
+.wrapper {
+    position: relative;
+    transform: skewY(-14deg);
+}
+
+.wrapper li button {
+    position: relative;
+    list-style: none;
+    width: 200px;
+    z-index: var(--ii);
+    transition: 0.3s;
+    color: white;
+}
+
+.wrapper li::before, button::before{
+    position: absolute;
+    content: '';
+    background-color: blueviolet;
+    top: 0;
+    left: -40px;
+    width: 40px;
+    height: 40px;
+    transform-origin: right;
+    transform: skewY(45deg);
+    transition: 0.3s;
+}
+
+.wrapper li::after, button::after{
+    position: absolute;
+    content: '';
+    background-color: blueviolet;
+    width: 200px;
+    height: 40px;
+    top: -40px;
+    left: 0;
+    transform-origin: bottom;
+    transform: skewX(45deg);
+    transition: 0.3s;
+}
+
+.wrapper li:nth-child(1)::after, .wrapper li{
+    background-color: white;
+}
+
+.wrapper li:nth-child(2)::after, .wrapper li{
+    background-color: blueviolet;
+}
+
+.wrapper li:nth-child(3)::after, .wrapper li{
+    background-color: blueviolet;
+}
+
+li.input{
+    outline:none;
+    border:none;
+    color:black;
+}
+
+li .input::placeholder{
+    color:black;
+}
+
+li:nth-child(1).input{
+    background-color: white;
+}
+
+li:nth-child(2).input{
+    background-color: blueviolet;
+}
+
+li:nth-child(3).input{
+    background-color: blueviolet;
+}
+
+li:nth-child(1).input:focus{
+    outline: none;
+    border: 3.5px solid ;
+}
+
+li:nth-child(2).input:focus{
+    outline: none;
+    border: 3.5px solid ;
+}
+
+li:nth-child(3).input:focus{
+    outline: none;
+    border: 3.5px solid ;
+}
+
+.wrapper li:hover, button:hover{
+    transform: translateX(-20px);
+}
+
+button:hover,
+button:hover::before,
+button :hover::after{
+    background-color: aliceblue;
+}
+
+button:active{
+    transform: translateX(0px );
+}
